@@ -36,7 +36,6 @@ Coastal authorities report ecosystem condition under the EU Nature Restoration R
 ::video uploads/65402953fe0b9f813cb7c48d_trim-transcode.mp4 "The Plastic Tracker app: drawing a new site and seeing detections over time"
 ![Plastic Tracker: dashboard, satellite map and field layers](uploads/68d05171274b7b3aa05101bb_Screenshot 2025-09-16 at 01.39.11-p-500.png)
 ![Plastic Tracker home: sites, calendar and team](uploads/Screenshot 2023-09-12 at 13.55.01.png)
-![Plastic Tracker](uploads/asfdsaf.png)
 
 ## Coastal GIS and satellite data tool
 
