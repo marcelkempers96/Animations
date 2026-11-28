@@ -128,6 +128,8 @@ def load_articles():
         meta.setdefault('slug', f[:-3])
         meta['body'] = body
         meta['date'] = str(meta.get('date') or '')
+        ph = re.search(r'!\[([^\]]*)\]\(photo:([\w-]*)\)', body)        # the card shows the article's first photo
+        if ph and not meta.get('photo'): meta['photo'], meta['photo_slug'] = ph.group(1), ph.group(2)
         arts.append(meta)
     arts.sort(key=lambda a: a['date'], reverse=True)
     return arts
@@ -150,6 +152,15 @@ def scoped(page, cls):
     """the data-astro-cid attribute Astro gave a component, read from a page that uses it"""
     m = re.search(r'class="' + cls + r'"[^>]*?(data-astro-cid-\w+)', page)
     return m.group(1) if m else ''
+
+
+def page_title(url):
+    """the title a page gives itself, for link text"""
+    f = os.path.join(SITE, url.strip('/') + '.html')
+    if os.path.exists(f):
+        m = re.search(r'<title>(.*?)( · Reef Support)?</title>', open(f, encoding='utf-8').read())
+        if m: return html.unescape(m.group(1))
+    return url.strip('/').split('/')[-1].replace('-', ' ').capitalize()
 
 
 def build():
@@ -183,7 +194,7 @@ def build():
         colour = AREA.get(a.get('area'), ('royal', ''))[0]
         kicker = ' · '.join(x for x in (a.get('type'), a.get('area'), a.get('country')) if x)
         when = nice_date(a['date'])
-        related = ''.join(f'<li {cid}>{inline(f"[{r.strip("/").split("/")[-1].replace("-", " ").capitalize()}]({r})")}</li>' for r in a.get('related') or [])
+        related = ''.join(f'<li {cid}>{inline(f"[{page_title(r)}]({r})")}</li>' for r in a.get('related') or [])
         body = markdown(a['body'], cid)
         aside = side.replace('../contact.html?project=coral-ai', '../contact.html').replace('Discuss a similar project', 'Talk to us about this work')
         if related:
@@ -195,7 +206,8 @@ def build():
                 + (f'<div class="status" {cid}><span class="status status--teal" {stat_cid}>{esc(when)}</span></div>' if when else '') +
                 f'</div> </header> <section class="section" {cid}> <div class="container split" {cid}> <div class="split__main prose" {cid}>{body}</div>'
                 f'<div class="split__side" {cid}>{aside}</div> </div> </section> </article> </main>')
-        page = re.sub(r'<script type="application/ld\+json">.*?</script>', '', head, flags=re.S)
+        head2 = head.replace('href="../projects.html" class="nav__link is-active"', 'href="../projects.html" class="nav__link"').replace('href="../insights.html" class="nav__link"', 'href="../insights.html" class="nav__link is-active"')
+        page = re.sub(r'<script type="application/ld\+json">.*?</script>', '', head2, flags=re.S)
         page = page.replace('projects/coral-ai', 'insights/' + a['slug']).replace('Coral AI · Reef Support', f'{esc(a["title"])} · Reef Support')
         page = re.sub(r'(<meta property="og:title" content=")[^"]*"', lambda m: m.group(1) + esc(a['title']) + '"', page)
         page = re.sub(r'<meta (name|property)="(description|og:description|twitter:description)" content="[^"]*"', lambda m: f'<meta {m.group(1)}="{m.group(2)}" content="{esc(a.get("summary", ""))}"', page)
@@ -217,6 +229,9 @@ def build():
                      f'<p class="summary" {card_cid}>{esc(a.get("summary", ""))}</p>'
                      f'<div class="foot" {card_cid}><span class="meta" {card_cid}>{esc(nice_date(a["date"]))}</span></div></div></article></div>')
     if cards:
+        # Astro splits CSS per page: bring in the stylesheets the project cards use
+        for link in re.findall(r'<link rel="stylesheet"[^>]*>|<style>.*?</style>', listing, re.S):
+            if link not in s: s = s.replace('</head>', link + '</head>', 1)
         grid = f'<p class="count meta">{len(cards)} articles</p><div class="cards project-grid" {grid_cid}>{"".join(cards)}</div>'
         s = re.sub(r'<div class="empty"[^>]*>.*?</div>', grid, s, count=1, flags=re.S)
         open(p, 'w', encoding='utf-8').write(s)
