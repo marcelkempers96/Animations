@@ -82,9 +82,14 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 .lead-photo { margin: 0 0 30px; }
 .lead-photo img { max-height: 70vh; width: 100%; object-fit: contain; background: #05090e; }
 .hero { height: 34vh; } .gallery { grid-template-columns: 1fr 1fr; gap: 8px; } .gallery img { aspect-ratio: 1; } }
+
+.skip { position: absolute; left: -999px; top: 8px; z-index: 9; background: #fff; color: #000; padding: 6px 10px; }
+.skip:focus { left: 12px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="../index.html" aria-label="Reef Support home"><img src="../assets/reef-support-logo.png" alt="Reef Support"></a>
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuNav"><i></i><i></i><i></i></button>
@@ -98,7 +103,7 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 <hr>
 <ul><li><a href="../about.html">About us</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../news/index.html">Field notes</a></li></ul>
 <p class="mail">hello@reef.support</p></nav></div>
-<main>
+<main id="main" tabindex="-1">
   <div class="wrap">
     <p class="kicker">Event · Field programmes and open innovation · 2021-09-22</p>
     <h1>AI for Coral Reefs: an open challenge with FruitPunch AI</h1>
@@ -119,7 +124,7 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 <ul><li>Information session: 14 September 2021</li><li>Application deadline: 30 September 2021</li><li>Kick-off: 4 October 2021</li><li>Midterm: 3 November 2021</li><li>Final presentations: 1 December 2021</li></ul>
 <h2>Where it led</h2>
 <p>The FruitPunch AI challenge is one of six open AI challenges we have run since 2021. Together with the Ocean Hackathon in Cape Town and the Zindi Coral Classification Challenge later that year, and the IndabaX South Africa challenge in 2023, it is one of the challenges from which Coral AI grew. Coral AI is now an open YOLOv8 segmentation model on Hugging Face that labels reef photos by coral type, algae, rubble and sand.</p>
-<p>Related: <a href="../research/hackathons.html">Hackathons</a> · <a href="../projects/coral-ai.html">Coral AI</a> · <a href="../research/open-source.html">Open source</a></p>
+<p>Related: <a href="../projects/hackathons.html">Hackathons</a> · <a href="../projects/ai-benthic-detection.html">Coral AI</a> · <a href="../projects/ai-benthic-detection.html">Open source</a></p>
 <p><em>Adapted from the challenge announcement by Marcel Kempers and FruitPunch AI, 22 September 2021.</em></p></div>
   </div>
 </main>

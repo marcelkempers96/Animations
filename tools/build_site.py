@@ -145,6 +145,19 @@ def web(f):
     USED[f] = path
     return path
 
+# old addresses (from the previous and the interim site) -> the page that covers them now
+REMAP = {f'{k}.html': f'{v}.html' for k, v in {
+    'projects/photogrammetry-colombia': 'projects/3d-photogrammetry', 'projects/coral-ai': 'projects/ai-benthic-detection',
+    'research/open-source': 'projects/ai-benthic-detection', 'work/coral-reefs': 'projects/ai-benthic-detection',
+    'research/publications': 'projects/student-projects', 'research/methods': 'projects/index', 'research': 'projects/index',
+    'about/opportunities': 'get-involved', 'research/hackathons': 'projects/hackathons',
+    'work/field-programmes': 'projects/student-projects', 'projects/coral-lab-lombok': 'projects/student-projects',
+    'about/media': 'about', 'about/partners': 'about', 'about/policies': 'privacy',
+    'work/coastal-water': 'projects/remote-sensing', 'projects/algae-tracker': 'projects/remote-sensing',
+    'projects/plastic-tracker': 'projects/remote-sensing', 'projects/coastal-gis': 'projects/remote-sensing',
+    'work/mangroves-blue-carbon': 'projects/index', 'projects/mangrove-ai': 'projects/index', 'projects/akar-biru-lombok': 'projects/index',
+    'work': 'projects/index', 'services': 'projects/index', 'projects': 'projects/index', 'insights': 'news/index', 'news': 'news/index'}.items()}
+
 # ---------------------------------------------------------------- markdown
 def inline(t, rel):
     t = html.escape(t, quote=True)
@@ -156,6 +169,7 @@ def inline(t, rel):
             url = url.lstrip('/')
             if not re.search(r'\.\w+($|#)', url): url = url.rstrip('/') + '.html'
             url = url.replace('insights/', 'news/')
+            url = REMAP.get(url.split('#')[0], url)
             url = rel + url
         ext = ' target="_blank" rel="noopener"' if url.startswith('http') else ''
         return f'<a href="{html.escape(url)}"{ext}>{text}</a>'
@@ -192,7 +206,7 @@ def render(md, rel, pool=None):
         l = line.rstrip(); st = l.strip()
         if st == '::logos':
             flush(); logo_mode[0] = True; continue
-        m = re.match(r'!\[([^\]]*)\]\(([^)]+)\)$', st)
+        m = re.match(r'!\[([^\]]*)\]\((.+)\)$', st)
         if m:
             if para or items:
                 keep = logo_mode[0]; flush(); logo_mode[0] = keep
@@ -254,12 +268,13 @@ def page(rel, here, title, kicker, lead, hero, body):
 <style>{CSS}</style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="{rel}index.html" aria-label="Reef Support home"><img src="{rel}assets/reef-support-logo.png" alt="Reef Support"></a>
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuNav"><i></i><i></i><i></i></button>
 </header>
 <div class="menu" id="menu"><div class="shade" id="menuShade"></div><nav id="menuNav" aria-label="Reef Support">{menu(rel, here)}</nav></div>
-<main>
+<main id="main" tabindex="-1">
   <div class="wrap">
     <p class="kicker">{html.escape(kicker or '')}</p>
     <h1>{html.escape(title)}</h1>

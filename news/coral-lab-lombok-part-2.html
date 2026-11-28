@@ -82,9 +82,14 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 .lead-photo { margin: 0 0 30px; }
 .lead-photo img { max-height: 70vh; width: 100%; object-fit: contain; background: #05090e; }
 .hero { height: 34vh; } .gallery { grid-template-columns: 1fr 1fr; gap: 8px; } .gallery img { aspect-ratio: 1; } }
+
+.skip { position: absolute; left: -999px; top: 8px; z-index: 9; background: #fff; color: #000; padding: 6px 10px; }
+.skip:focus { left: 12px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="../index.html" aria-label="Reef Support home"><img src="../assets/reef-support-logo.png" alt="Reef Support"></a>
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuNav"><i></i><i></i><i></i></button>
@@ -98,7 +103,7 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 <hr>
 <ul><li><a href="../about.html">About us</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../news/index.html">Field notes</a></li></ul>
 <p class="mail">hello@reef.support</p></nav></div>
-<main>
+<main id="main" tabindex="-1">
   <div class="wrap">
     <p class="kicker">Field note · Field programmes and open innovation · 2021-12-16</p>
     <h1>Coral Lab, Lombok, part 2: contract signed and crowdfunding met</h1>
@@ -117,7 +122,7 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 <p>Companies and organisations also sponsored the project. The current project page acknowledges Sustainable Ocean Alliance for initial funding.</p>
 <h2>Since then</h2>
 <p>The lab was built in 2021 and is run day to day by IBF. It tests micro-fragmentation and the exposure of young corals to higher temperatures in a controlled setting. The Coral Lab project page sets out what it has produced since.</p>
-<p>Related: <a href="../projects/coral-lab-lombok.html">Coral Lab, Lombok</a> · <a href="../work/field-programmes.html">Field programmes and open innovation</a> · <a href="../work/coral-reefs.html">Coral reef intelligence</a></p>
+<p>Related: <a href="../projects/student-projects.html">Coral Lab, Lombok</a> · <a href="../projects/student-projects.html">Field programmes and open innovation</a> · <a href="../projects/ai-benthic-detection.html">Coral reef intelligence</a></p>
 <p><em>Adapted from a post by Maëlle Picout, 16 December 2021.</em></p><h2>Photos</h2><div class="gallery"><figure class=""><img src="../img/tade.png" alt="" loading="lazy"></figure><figure class=""><img src="../img/picture122-p-500.png" alt="" loading="lazy"></figure></div><h3 class="strip-h">With</h3><div class="logos"><span><img src="../img/houd.png" alt="" loading="lazy"></span><span><img src="../img/sloos.png" alt="" loading="lazy"></span><span><img src="../img/ekm23lke2-p-500.png" alt="" loading="lazy"></span><span><img src="../img/s4s.png" alt="" loading="lazy"></span></div></div>
   </div>
 </main>

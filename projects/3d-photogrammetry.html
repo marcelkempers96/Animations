@@ -82,9 +82,14 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 .lead-photo { margin: 0 0 30px; }
 .lead-photo img { max-height: 70vh; width: 100%; object-fit: contain; background: #05090e; }
 .hero { height: 34vh; } .gallery { grid-template-columns: 1fr 1fr; gap: 8px; } .gallery img { aspect-ratio: 1; } }
+
+.skip { position: absolute; left: -999px; top: 8px; z-index: 9; background: #fff; color: #000; padding: 6px 10px; }
+.skip:focus { left: 12px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="../index.html" aria-label="Reef Support home"><img src="../assets/reef-support-logo.png" alt="Reef Support"></a>
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuNav"><i></i><i></i><i></i></button>
@@ -98,7 +103,7 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 <hr>
 <ul><li><a href="../about.html">About us</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../news/index.html">Field notes</a></li></ul>
 <p class="mail">hello@reef.support</p></nav></div>
-<main>
+<main id="main" tabindex="-1">
   <div class="wrap">
     <p class="kicker">Projects</p>
     <h1>3D photogrammetry</h1>
@@ -120,9 +125,7 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 <p>Rendered 3D models of reef patches like these appeared on the photogrammetry page of our previous site. A 3D model can serve as a baseline that later surveys of the same site are compared with.</p>
 <div class="gallery"><figure class=""><img src="../img/cdsvndfjv.png" alt="Rendered 3D model of a reef patch with built structures on the sand" loading="lazy"><figcaption>Rendered 3D model of a reef patch with built structures on the sand</figcaption></figure><figure class=""><img src="../img/4.jpg" alt="Rendered 3D model of a reef slope" loading="lazy"><figcaption>Rendered 3D model of a reef slope</figcaption></figure></div>
 <h2>Partners</h2>
-<div class="logos"><span><img src="../img/download.png" alt="" loading="lazy"></span><span><img src="../img/frefr.png" alt="" loading="lazy"></span></div>
-<p>![REEFolution Foundation](uploads/625ff3f9f771dc45705cce3a_cropped-cropped-REEFolution_Logo_Colour (1)-p-800.jpeg)</p>
-<div class="gallery"><figure class=""><img src="../img/tudelft-p-800.png" alt="TU Delft" loading="lazy"><figcaption>TU Delft</figcaption></figure><figure class=""><img src="../img/wageningen-university-and-research-wur-vector-logo.png" alt="Wageningen University and Research" loading="lazy"><figcaption>Wageningen University and Research</figcaption></figure><figure class=""><img src="../img/universiteit-utrecht-logo-p-500.png" alt="Utrecht University" loading="lazy"><figcaption>Utrecht University</figcaption></figure><figure class=""><img src="../img/logo-stacked.png" alt="University of Twente" loading="lazy"><figcaption>University of Twente</figcaption></figure></div>
+<div class="logos"><span><img src="../img/download.png" alt="" loading="lazy"></span><span><img src="../img/frefr.png" alt="" loading="lazy"></span><span><img src="../img/cropped-cropped-reefolution-logo-colour-1-p-800.png" alt="" loading="lazy"></span><span><img src="../img/tudelft-p-800.png" alt="" loading="lazy"></span><span><img src="../img/wageningen-university-and-research-wur-vector-logo.png" alt="" loading="lazy"></span><span><img src="../img/universiteit-utrecht-logo-p-500.png" alt="" loading="lazy"></span><span><img src="../img/logo-stacked.png" alt="" loading="lazy"></span></div>
 <h2>Work with us</h2>
 <p>Rugosity measurement and 3D photogrammetry workflows for restoration monitoring are among our current thesis topic areas. If you run a restoration site and want it measured, <a href="../contact.html">tell us about your sites</a>, or see <a href="../get-involved.html">open calls</a>.</p>
 <h2>Field notes</h2>

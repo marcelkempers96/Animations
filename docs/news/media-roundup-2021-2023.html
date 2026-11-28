@@ -82,9 +82,14 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 .lead-photo { margin: 0 0 30px; }
 .lead-photo img { max-height: 70vh; width: 100%; object-fit: contain; background: #05090e; }
 .hero { height: 34vh; } .gallery { grid-template-columns: 1fr 1fr; gap: 8px; } .gallery img { aspect-ratio: 1; } }
+
+.skip { position: absolute; left: -999px; top: 8px; z-index: 9; background: #fff; color: #000; padding: 6px 10px; }
+.skip:focus { left: 12px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="../index.html" aria-label="Reef Support home"><img src="../assets/reef-support-logo.png" alt="Reef Support"></a>
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuNav"><i></i><i></i><i></i></button>
@@ -98,7 +103,7 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 <hr>
 <ul><li><a href="../about.html">About us</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../news/index.html">Field notes</a></li></ul>
 <p class="mail">hello@reef.support</p></nav></div>
-<main>
+<main id="main" tabindex="-1">
   <div class="wrap">
     <p class="kicker">News · Coral reef intelligence</p>
     <h1>Talks, interviews and coverage, 2021 to 2023</h1>
@@ -114,7 +119,7 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 <ul><li>The Colombian newspaper El Tiempo covered the use of AI and 3D photogrammetry to choose coral restoration sites, through the project with Corales de Paz funded by WWF Netherlands INNO-fonds. See the field note on Providencia Island.</li><li>ESA BIC Noordwijk published a case study on training and deploying our AI models with UbiOps.</li><li>A co-founder received the Emerging Talent award in the Falling Walls Science Summit global call.</li></ul>
 <h2>Press enquiries</h2>
 <p>The full list of prizes and press, with links, and the press kit with logos, colours and approved company descriptions, are on the awards and media page. For interviews, images or a fact check before publication, write to us through the contact page and mention your outlet and deadline.</p>
-<p>Related: <a href="../about/media.html">Awards and media</a> · <a href="../projects/photogrammetry-colombia.html">3D photogrammetry for reef restoration</a> · <a href="../projects/coral-ai.html">Coral AI</a></p>
+<p>Related: <a href="../about.html">Awards and media</a> · <a href="../projects/3d-photogrammetry.html">3D photogrammetry for reef restoration</a> · <a href="../projects/ai-benthic-detection.html">Coral AI</a></p>
 <p><em>Compiled from the press, audio and video pages of the previous site and the current awards and media page.</em></p><h3 class="strip-h">With</h3><div class="logos"><span><img src="../img/dsadsa-p-500.png" alt="" loading="lazy"></span><span><img src="../img/asdasd.png" alt="" loading="lazy"></span><span><img src="../img/your-soldier.png" alt="" loading="lazy"></span><span><img src="../img/esa-p-500.png" alt="" loading="lazy"></span><span><img src="../img/gim-international.png" alt="" loading="lazy"></span><span><img src="../img/newsbreak-p-500.png" alt="" loading="lazy"></span><span><img src="../img/azo.png" alt="" loading="lazy"></span><span><img src="../img/cceit.png" alt="" loading="lazy"></span><span><img src="../img/ad-p-500.jpg" alt="" loading="lazy"></span><span><img src="../img/nso.png" alt="" loading="lazy"></span><span><img src="../img/gisuser.png" alt="" loading="lazy"></span><span><img src="../img/delta-tu-delft.png" alt="" loading="lazy"></span><span><img src="../img/omroepwest.png" alt="" loading="lazy"></span><span><img src="../img/nos.png" alt="" loading="lazy"></span><span><img src="../img/bnr.png" alt="" loading="lazy"></span><span><img src="../img/npo-radio1-p-1600.png" alt="" loading="lazy"></span><span><img src="../img/cc-logo-temp-bruin-transp-200px-1.png" alt="" loading="lazy"></span><span><img src="../img/falling-walls.jpg" alt="" loading="lazy"></span><span><img src="../img/logo.png" alt="" loading="lazy"></span><span><img src="../img/wrh2vqpw.jpg" alt="" loading="lazy"></span><span><img src="../img/5uurshow-p-500.png" alt="" loading="lazy"></span></div></div>
   </div>
 </main>

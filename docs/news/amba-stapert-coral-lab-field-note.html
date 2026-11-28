@@ -82,9 +82,14 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 .lead-photo { margin: 0 0 30px; }
 .lead-photo img { max-height: 70vh; width: 100%; object-fit: contain; background: #05090e; }
 .hero { height: 34vh; } .gallery { grid-template-columns: 1fr 1fr; gap: 8px; } .gallery img { aspect-ratio: 1; } }
+
+.skip { position: absolute; left: -999px; top: 8px; z-index: 9; background: #fff; color: #000; padding: 6px 10px; }
+.skip:focus { left: 12px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="../index.html" aria-label="Reef Support home"><img src="../assets/reef-support-logo.png" alt="Reef Support"></a>
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuNav"><i></i><i></i><i></i></button>
@@ -98,7 +103,7 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 <hr>
 <ul><li><a href="../about.html">About us</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../news/index.html">Field notes</a></li></ul>
 <p class="mail">hello@reef.support</p></nav></div>
-<main>
+<main id="main" tabindex="-1">
   <div class="wrap">
     <p class="kicker">Field note · Field programmes and open innovation · 2022-04-07</p>
     <h1>First weeks at the Coral Lab: learning reef survey methods in Lombok</h1>
@@ -119,7 +124,7 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 <figure class="wide"><img src="../img/whatsapp-image-2022-04-07-at-4-13-14-pm.jpg" alt="" loading="lazy"></figure>
 <h2>The lab today</h2>
 <p>The Coral Lab is run day to day by IBF. It tests micro-fragmentation and the exposure of young corals to higher temperatures in a controlled setting. Photomosaics and repeated surveys like the ones described here are the kind of field data that our monitoring work builds on.</p>
-<p>Related: <a href="../projects/coral-lab-lombok.html">Coral Lab, Lombok</a> · <a href="../work/field-programmes.html">Field programmes and open innovation</a> · <a href="../about/opportunities.html">Opportunities</a></p>
+<p>Related: <a href="../projects/student-projects.html">Coral Lab, Lombok</a> · <a href="../projects/student-projects.html">Field programmes and open innovation</a> · <a href="../get-involved.html">Opportunities</a></p>
 <p><em>Adapted from Amba Stapert&#x27;s own update of 7 April 2022 on the previous site.</em></p><h2>Photos</h2><figure class="wide"><img src="../img/23232-p-500.png" alt="" loading="lazy"></figure></div>
   </div>
 </main>

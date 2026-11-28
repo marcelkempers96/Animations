@@ -82,9 +82,14 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 .lead-photo { margin: 0 0 30px; }
 .lead-photo img { max-height: 70vh; width: 100%; object-fit: contain; background: #05090e; }
 .hero { height: 34vh; } .gallery { grid-template-columns: 1fr 1fr; gap: 8px; } .gallery img { aspect-ratio: 1; } }
+
+.skip { position: absolute; left: -999px; top: 8px; z-index: 9; background: #fff; color: #000; padding: 6px 10px; }
+.skip:focus { left: 12px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="../index.html" aria-label="Reef Support home"><img src="../assets/reef-support-logo.png" alt="Reef Support"></a>
   <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuNav"><i></i><i></i><i></i></button>
@@ -98,7 +103,7 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 <hr>
 <ul><li><a href="../about.html">About us</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../news/index.html">Field notes</a></li></ul>
 <p class="mail">hello@reef.support</p></nav></div>
-<main>
+<main id="main" tabindex="-1">
   <div class="wrap">
     <p class="kicker">Research · Coral reef intelligence · 2023-05-22</p>
     <h1>Superpixels to the Rescue: a study of segmentation methods for coral photos</h1>
@@ -118,7 +123,7 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 <p>With 200 superpixels, no superpixel contained both coral and non-coral labels. SLIC worked on benthic images without any adaptation. The limitation was that some superpixels contained no labels at all, and did not border any labelled ones.</p>
 <h2>What came next</h2>
 <p>The study suggested combining the two methods: using a well-trained classifier to label the superpixels that carry no point label. Each result needed further research. Superpixel methods were one of the strands, alongside open challenges and ML6&#x27;s work on the Seaview dataset, that fed into Coral AI, the open segmentation model we now publish on Hugging Face.</p>
-<p>Related: <a href="../research/publications.html">Publications</a> · <a href="../projects/coral-ai.html">Coral AI</a> · <a href="../research/open-source.html">Open source</a></p>
+<p>Related: <a href="../projects/student-projects.html">Publications</a> · <a href="../projects/ai-benthic-detection.html">Coral AI</a> · <a href="../projects/ai-benthic-detection.html">Open source</a></p>
 <p><em>Adapted from a summary by Marcel Kempers, 22 May 2023.</em></p><h2>Photos</h2><div class="gallery"><figure class=""><img src="../img/screenshot-2023-05-22-at-17-04-23-p-500.png" alt="" loading="lazy"></figure><figure class=""><img src="../img/screenshot-2023-05-22-at-16-38-47-p-500.png" alt="" loading="lazy"></figure><figure class=""><img src="../img/screenshot-2023-05-22-at-17-14-45-p-800.png" alt="" loading="lazy"></figure><figure class=""><img src="../img/screenshot-2023-05-22-at-16-39-47-p-800.png" alt="" loading="lazy"></figure><figure class=""><img src="../img/screenshot-2023-05-22-at-16-39-52-p-1080.png" alt="" loading="lazy"></figure><figure class=""><img src="../img/screenshot-2023-05-22-at-16-40-08-p-500.png" alt="" loading="lazy"></figure><figure class=""><img src="../img/screenshot-2023-05-22-at-16-40-36-p-500.png" alt="" loading="lazy"></figure><figure class=""><img src="../img/screenshot-2023-05-22-at-16-40-41.png" alt="" loading="lazy"></figure></div></div>
   </div>
 </main>
