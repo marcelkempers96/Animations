@@ -414,6 +414,9 @@ function setCamera(dt) {
   CX = TX + dist * Math.cos(pitch) * Math.sin(yaw);
   CY = TY + dist * Math.sin(pitch);
   CZ = TZ + dist * Math.cos(pitch) * Math.cos(yaw);
+  // now and then (the Caribbean's hammerheads passing over) the camera stays where it
+  // is and turns to look up at something above it, then back down to the reef
+  if (ENV.look && ENV.look.k > 0) { const L = ENV.look, kk = L.k * L.k * (3 - 2 * L.k); TX += (L.x - TX) * kk; TY += (L.y - TY) * kk; TZ += (L.z - TZ) * kk; }
   FX = TX - CX; FY = TY - CY; FZ = TZ - CZ;
   const f = Math.hypot(FX, FY, FZ); FX /= f; FY /= f; FZ /= f;
   const r = Math.hypot(FZ, FX) || 1e-6; RX = -FZ / r; RZ = FX / r;   // right = forward x up
@@ -2222,9 +2225,9 @@ function makeReefscape(seed, style) {
   const add = c => { out.push(c); const k = key(c.x, c.z); if (!hash.has(k)) hash.set(k, []); hash.get(k).push(c); };
   const weighted = list => { let t = 0; for (const [, w] of list) t += w; let u = R() * t; for (const [v, w] of list) if ((u -= w) <= 0) return v; return list[0][0]; };
   const carib = STYLE === 'carib';
-  const TOP = carib ? [['elkhorn', 16], ['staghorn', 12], ['brain', 14], ['porites', 12], ['pillar', 8], ['fan', 10], ['whip', 12], ['sponge', 6], ['tubes', 6]] : [['acropora', 22], ['table', 16], ['staghorn', 9], ['porites', 10], ['brain', 7], ['finger', 9], ['dendro', 5], ['leather', 6], ['clam', 3], ['plate', 4], ['tubes', 3]];
-  const SLOPE = carib ? [['fan', 18], ['whip', 18], ['sponge', 12], ['tubes', 10], ['brain', 12], ['porites', 12], ['pillar', 5], ['staghorn', 5]] : [['plate', 13], ['fan', 9], ['whip', 6], ['brain', 10], ['porites', 13], ['sponge', 7], ['leather', 8], ['dendro', 8], ['finger', 8], ['acropora', 10], ['tubes', 6], ['clam', 3]];
-  const BASE = carib ? [['whip', 14], ['sponge', 12], ['tubes', 10], ['brain', 10], ['porites', 10], ['fan', 8]] : [['mushroom', 22], ['leather', 7], ['finger', 8], ['brain', 7], ['porites', 10], ['sponge', 5], ['tubes', 8], ['clam', 5], ['acropora', 6], ['staghorn', 5]];
+  const TOP = carib ? [['elkhorn', 16], ['staghorn', 12], ['brain', 14], ['porites', 12], ['pillar', 8], ['fan', 10], ['whip', 12], ['sponge', 3], ['tubes', 6]] : [['acropora', 22], ['table', 16], ['staghorn', 9], ['porites', 10], ['brain', 7], ['finger', 9], ['dendro', 5], ['leather', 6], ['clam', 3], ['plate', 4], ['tubes', 3]];
+  const SLOPE = carib ? [['fan', 18], ['whip', 18], ['sponge', 6], ['tubes', 10], ['brain', 12], ['porites', 12], ['pillar', 5], ['staghorn', 5]] : [['plate', 13], ['fan', 9], ['whip', 6], ['brain', 10], ['porites', 13], ['sponge', 7], ['leather', 8], ['dendro', 8], ['finger', 8], ['acropora', 10], ['tubes', 6], ['clam', 3]];
+  const BASE = carib ? [['whip', 14], ['sponge', 6], ['tubes', 10], ['brain', 10], ['porites', 10], ['fan', 8]] : [['mushroom', 22], ['leather', 7], ['finger', 8], ['brain', 7], ['porites', 10], ['sponge', 5], ['tubes', 8], ['clam', 5], ['acropora', 6], ['staghorn', 5]];
   for (let gx = -16.5; gx <= 16.5; gx += 0.32) for (let gz = -12.5; gz <= 7; gz += 0.32) {
     const x = gx + (R() - 0.5) * 0.3, z = gz + (R() - 0.5) * 0.3, d = dens(x, z);
     if (R() > d * 0.9 && !(d === 0 && !reefGap(x, z) && !seagrassAt(x, z) && R() < 0.012)) continue;
@@ -2842,6 +2845,19 @@ function drawWaterline(t) {
     for (let k = 0; k < n; k++) { const a = k / n * TAU; plot(R.x + Math.cos(a) * rad, SURF + 0.02, R.z + Math.sin(a) * rad, 0.9 * (1 - age / 3.5), 10, k % 2 ? 126 : 111, 0, 0, LINE); }
   }
 }
+// The Caribbean's hammerheads circle high above the reef, the other way round from
+// the camera's drift. As the school comes over, the camera stays where it is and
+// slowly tips up to watch them pass, pale bellies against the light, then looks
+// back down to the reef.
+function hammerDirector(dt) {
+  const hs = animals.filter(o => o.hammerhead);
+  if (!hs.length) return;
+  let x = 0, y = 0, z = 0; for (const h of hs) { x += h.cx; y += h.cy; z += h.cz; } x /= hs.length; y /= hs.length; z /= hs.length;
+  const G = animals[0], d = Math.hypot(x - G.cx, z - G.cz), want = TIME - ENV.t0 < 6 ? 0 : 1 - smooth(3.5, 9, d);
+  const L = ENV.look || (ENV.look = { k: 0, x, y, z });
+  L.x = x; L.y = y; L.z = z;
+  L.k += (want - L.k) * Math.min(1, dt * 1.1);
+}
 // Twenty seconds in, a small pod comes up from behind, settles into loose
 // formation around the dolphin (a body length or so away on either side, a
 // little above or below, never touching), swims with it for a while, then
@@ -3427,6 +3443,7 @@ const SCENES = {
   carib: { rate: 'drift', tag: 'caribbean', tap: 'drag to look around', view: { dist: 4.6, half: 1.25, side: 2.2, pitch: 0.95 }, bands: DOLPHIN_BANDS,
     build() {
       const { corals, bommies } = makeReefscape(13, 'carib'), R = rng(91);
+      for (const c of corals) if (c.type === 'sponge') { c.h *= 0.62; c.r *= 0.7; }      // barrel sponges at reef scale, not towers
       // Life is spread evenly round the camera's drift, each animal in its own
       // slot, so every part of the loop looks the same: never empty, never crowded.
       const along = (u, d) => { const a = -u * TAU, r = 5.5 + d; return [r * Math.cos(a), -2.5 + r * Math.sin(a)]; };
@@ -3465,6 +3482,14 @@ const SCENES = {
       for (let i = 0; i < M.n; i++) if (seagrassAt(M.x[i], M.z[i])) keep.push(i);
       for (const f of ['x', 'z', 'h', 'ph', 'az', 'tone']) M[f] = M[f].constructor.from(keep, i => M[f][i]);
       M.n = keep.length;
+      // high above, a school of scalloped hammerheads circling the other way round:
+      // too high to be in view while the camera looks down at the reef
+      // (each on its own circle, a little wider or narrower than the camera's, the other way round)
+      for (let q = 0; q < 3; q++) {
+        const r = 5.5 + [0, 1.8, -1.6][q], y = FLOOR + 8.3 + [0, 0.5, 0.25][q];
+        const route = Array.from({ length: 14 }, (_, i) => { const a = i / 14 * TAU; return [r * Math.cos(a), y, -2.5 + r * Math.sin(a)]; });
+        const h = makeSwimmer(KINDS.hammer, { route, base: 0.6, start: 0.5 - [0, 0.06, 0.1][q], seed: q }); h.hammerhead = true; animals.push(h);
+      }
       // and a green turtle cruising over the reef
       { const t = makeSwimmer(KINDS.turtle, { route: Array.from({ length: 8 }, (_, q) => { const a = -q / 8 * TAU; return [4.2 * Math.cos(a) + 1, FLOOR + 1.3, -2.5 + 4.2 * Math.sin(a)]; }), base: 0.34, start: 0.6 }); t.sepR = 0.7; t.clear = 0.6; animals.push(t); }
       ENV = { t0: TIME, rocks: [], tufts: [], meadow: M, corals, anems, critters: makeCritters(31, bommies, near, true), stars: [], boost: true, noSurface: true, cull: [10, 7.5], sandSpan: 8, sandStep: 0.15, shoals };
@@ -3561,6 +3586,7 @@ function setScene(name) {
 function step(dt) {
   TIME += dt;
   if (current === 'dolphins') { podDirector(dt); ringDirector(dt); }
+  if (current === 'carib') hammerDirector(dt);
   for (const o of animals) { PROF = o.kind.prof; o.kind.swim(o, dt); if (current === 'dolphins' && o === animals[0]) podRecord(); }
   if (current === 'dolphins') podSpace(dt);
   if (TOPS && (current === 'reef' || current === 'carib')) for (const o of animals) {
