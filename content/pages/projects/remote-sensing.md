@@ -14,15 +14,13 @@ Reef Support began with earth observation. In December 2020, months after it was
 
 Coastal authorities report ecosystem condition under the EU Nature Restoration Regulation and the Water Framework Directive. We bring satellite products from specialist providers, sensor and vessel data and field observations into one dataset, harmonised by site and reporting period, with outliers and gaps flagged before analysis.
 
-Reef Support does not generate satellite products or carry out physical sampling. Water Insight B.V. supplies satellite water quality products from Copernicus data, and RanMarine Technology B.V. runs autonomous vessels and in-situ collection. Satellite products are credited to their source.
-
 ![Web map with layers for mangrove, seagrass and saltmarsh extent over a coastline](uploads/68d04fc2237d045d17628a6e_WhatsApp Image 2025-09-16 at 20.00.18-p-500.jpeg)
 
 ## Algae Tracker
 
 *Europe, 2022 to now, ongoing R&D.* Harmful algal blooms spread quickly in rivers, harbours and coastal water, and point sampling misses where and when they start. Algae Tracker tested detection of cyanobacteria (through phycocyanin), turbidity, surface temperature and salinity from enhanced Copernicus Sentinel-2 and Sentinel-3 imagery, focused on European waters. RanMarine's WasteShark collections offered a way to compare detections with biomass actually removed from the water.
 
-![Test grid comparing an original image with vegetation indices and a proposed method for detecting floating algae, Netherlands](uploads/68d0513e3eb502d9b0f229cb_Testing ALgae Netherlands In-Situ-p-500.png)
+![Test grid comparing an original image with vegetation indices and a proposed method for detecting floating algae, Netherlands](uploads/68d0513e3eb502d9b0f229cb_Testing ALgae Netherlands In-Situ-p-500.png#half)
 
 ## Plastic Tracker
 

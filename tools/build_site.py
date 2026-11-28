@@ -54,6 +54,8 @@ def variants():
     return best
 
 BEST = {}
+_lp = os.path.join(ROOT, 'content', 'logo_links_verified.json')
+LINKS = json.load(open(_lp)) if os.path.exists(_lp) else {}
 def find(name):
     name = urllib.parse.unquote(name.split('/')[-1])
     return BEST.get(name)
@@ -179,12 +181,33 @@ def figure(f, cap, rel, cls=''):
     if not f: return ''
     src = rel + web(f)
     c = f'<figcaption>{inline(cap, rel)}</figcaption>' if cap else ''
-    return f'<figure class="{cls}"><img src="{src}" alt="{html.escape(cap or "")}" loading="lazy">{c}</figure>'
+    w = Image.open(os.path.join(OUTS[0], web(f))).size[0]
+    return f'<figure class="{cls}" style="--nat:{w}px"><img src="{src}" alt="{html.escape(cap or "")}" loading="lazy">{c}</figure>'
 
 def logos(fs, rel, title=''):
     if not fs: return ''
     h = f'<h3 class="strip-h">{html.escape(title)}</h3>' if title else ''
-    return h + '<div class="logos">' + ''.join(f'<span><img src="{rel + web(f)}" alt="" loading="lazy"></span>' for f in fs) + '</div>'
+    def tile(f):
+        L = LINKS.get(f) or {}
+        img = f'<img src="{rel + web(f)}" alt="{html.escape(L.get("org") or "")}" loading="lazy">'
+        cls = ' class=dk' if light(f) else ''
+        if L.get('url'):
+            return f'<a{cls} href="{html.escape(L["url"])}" target="_blank" rel="noopener" title="{html.escape(L.get("org") or "")}">{img}</a>'
+        return f'<span{cls}>{img}</span>'
+    return h + '<div class="logos">' + ''.join(tile(f) for f in fs) + '</div>'
+
+def light(f):
+    """a white logo on a transparent or black ground: it needs a dark tile"""
+    try:
+        im = Image.open(os.path.join(UP, f)); im.seek(0); im = im.convert('RGBA').resize((64, 64))
+        px = [(r, g, b) for r, g, b, a in im.getdata() if a > 128]
+        if not px: return False
+        lum = [0.3 * r + 0.59 * g + 0.11 * b for r, g, b in px]
+        dark_bg = sum(1 for v in lum if v < 30) / len(lum)
+        bright = sum(v for v in lum if v >= 30) / max(1, sum(1 for v in lum if v >= 30))
+        return (len(px) < 64 * 64 * 0.9 and sum(lum) / len(lum) > 200) or (dark_bg > 0.5 and bright > 190)
+    except Exception:
+        return False
 
 def gallery(items, rel):
     if not items: return ''
@@ -215,7 +238,11 @@ def render(md, rel, pool=None):
                 if pool:
                     f, c = pool.pop(0); gal.append((f, c))
                 continue
+            half = src.endswith('#half'); src = src[:-5] if half else src
             f = find(src)
+            if f and half:
+                if para or items or gal: flush()
+                out.append(figure(f, cap, rel, 'half')); continue
             if f: gal.append((f, cap))
             else: print('  missing image:', src)
             continue
@@ -255,7 +282,8 @@ def menu(rel, here):
 def page(rel, here, title, kicker, lead, hero, body):
     hero_html = ''
     if hero and hero[0]:
-        hero_html = f'<figure class="lead-photo"><img src="{rel + web(hero[0])}" alt="{html.escape(hero[1] or "")}"></figure>'
+        w = Image.open(os.path.join(OUTS[0], web(hero[0]))).size[0]
+        hero_html = f'<figure class="lead-photo" style="--nat:{w}px"><img src="{rel + web(hero[0])}" alt="{html.escape(hero[1] or "")}"></figure>'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -276,7 +304,7 @@ def page(rel, here, title, kicker, lead, hero, body):
 <div class="menu" id="menu"><div class="shade" id="menuShade"></div><nav id="menuNav" aria-label="Reef Support">{menu(rel, here)}</nav></div>
 <main id="main" tabindex="-1">
   <div class="wrap">
-    <p class="kicker">{html.escape(kicker or '')}</p>
+    {f'<p class="kicker">{html.escape(kicker)}</p>' if kicker and kicker.strip().lower() != title.strip().lower() else ''}
     <h1>{html.escape(title)}</h1>
     {f'<p class="lead">{inline(lead, rel)}</p>' if lead else ''}
     {hero_html}

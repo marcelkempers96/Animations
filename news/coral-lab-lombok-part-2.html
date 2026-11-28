@@ -45,7 +45,7 @@ a:hover { color: #fff; }
 main { padding-bottom: 64px; }
 /* the lead photo sits in the column at its own shape, never cropped */
 .lead-photo { margin: 0 0 30px; }
-.lead-photo img { max-height: 70vh; width: 100%; object-fit: contain; background: #05090e; }
+.lead-photo img { max-height: 70vh; width: auto; max-width: 100%; margin: 0 auto; }
 .hero { height: min(46vh, 440px); overflow: hidden; position: relative; border-bottom: 1px solid var(--rule); }
 .hero img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.9) brightness(0.8); }
 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.85) 100%); }
@@ -80,12 +80,42 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 .foot p { margin: 4px 0; } .foot b { color: var(--ink); } .foot a { color: var(--dim); } .foot a:hover { color: #fff; }
 @media (max-width: 560px) { body { font-size: 14px; } /* the lead photo sits in the column at its own shape, never cropped */
 .lead-photo { margin: 0 0 30px; }
-.lead-photo img { max-height: 70vh; width: 100%; object-fit: contain; background: #05090e; }
+.lead-photo img { max-height: 70vh; width: auto; max-width: 100%; margin: 0 auto; }
 .hero { height: 34vh; } .gallery { grid-template-columns: 1fr 1fr; gap: 8px; } .gallery img { aspect-ratio: 1; } }
 
 .skip { position: absolute; left: -999px; top: 8px; z-index: 9; background: #fff; color: #000; padding: 6px 10px; }
 .skip:focus { left: 12px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* a photo is never shown larger than it is: small ones sit centred at their own width */
+figure.wide img, .lead-photo img { max-width: min(100%, var(--nat, 100%)); margin: 0 auto; }
+figure.wide figcaption { text-align: center; }
+.logos span.dk { background: #0d1a26; }
+.lead-photo img, figure.wide img { width: auto; height: auto; max-height: 72vh; }
+
+/* photos fill the column edge to edge: no side margins, cropped a little if very tall */
+.lead-photo img, figure.wide img { width: 100% !important; max-width: 100% !important; height: auto; max-height: 78vh; object-fit: cover; margin: 0; }
+.gallery img { object-fit: cover !important; background: none; }
+figure.wide figcaption { text-align: left; }
+figure.half { max-width: 58%; margin: 22px auto; } figure.half img { width: 100%; }
+@media (max-width: 560px) { figure.half { max-width: 100%; } }
+
+/* sections read as sections: a rule and air above each heading, bright headings, softer body text */
+.prose h2 { margin: 64px 0 16px; padding-top: 30px; border-top: 1px solid #1b2c3e; font-size: 21px; letter-spacing: 0.01em; color: #fff; }
+.prose h2::before { content: '#'; color: var(--accent); margin-right: 10px; }
+.prose > h2:first-child { margin-top: 30px; }
+.prose h3 { margin: 34px 0 10px; font-size: 16px; color: #e8eef4; }
+.prose p, .prose li { color: #97a9ba; line-height: 1.85; }
+.prose p + p { margin-top: 14px; }
+.prose ul { margin: 18px 0; display: grid; gap: 10px; }
+.prose li { margin: 0; padding-left: 4px; }
+.prose strong { color: #f2c48d; font-weight: 600; }
+.prose a { color: #8fd6e8; }
+.lead { color: #dbe5ee; border-left: 2px solid var(--accent); padding-left: 16px; }
+figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
+.logos a { background: #f4f6f8; border-radius: 6px; height: 78px; display: grid; place-items: center; padding: 10px 14px; transition: transform 0.15s, box-shadow 0.15s; }
+.logos a.dk, .logos span.dk { background: #0d1a26; }
+.logos a:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--accent); }
 </style>
 </head>
 <body>
@@ -108,22 +138,22 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
     <p class="kicker">Field note · Field programmes and open innovation · 2021-12-16</p>
     <h1>Coral Lab, Lombok, part 2: contract signed and crowdfunding met</h1>
     <p class="lead">The four TU Delft students earned their diving certificates, signed the build contract for the lab in Kecinan Bay and raised 123% of their €5,000 goal.</p>
-    <figure class="lead-photo"><img src="../img/whatsapp-image-2021-12-08-at-03-23-41-1-p-1080.jpg" alt="Coral Lab, Lombok, part 2: contract signed and crowdfunding met"></figure>
+    <figure class="lead-photo" style="--nat:1080px"><img src="../img/whatsapp-image-2021-12-08-at-03-23-41-1-p-1080.jpg" alt="Coral Lab, Lombok, part 2: contract signed and crowdfunding met"></figure>
     <div class="prose"><p>This is the second of two field notes from 2021 on how the Coral Lab in Lombok began. In <a href="../news/coral-lab-lombok-part-1.html">part 1</a>, four TU Delft students from the Delft Centre for Entrepreneurship minor arrived on Lombok to design and help build a land-based coral lab with Indonesia Biru Foundation (IBF). The partners&#x27; target was to restore 500 m² of reef.</p>
 <h2>Diving certificates</h2>
 <p>Alexandru Bobe, Joppe Roorda, Tadé Whenu and Xavier Hubbelmeijer spent their first days learning to dive, first in a pool and then in open water, and all four gained their PADI Open Water certificates. This let them join the underwater part of the project: the restoration dives where young corals are planted back on the reef.</p>
-<figure class="wide"><img src="../img/whatsapp-image-2021-12-14-at-06-50-59.jpg" alt="" loading="lazy"></figure>
+<figure class="wide" style="--nat:1600px"><img src="../img/whatsapp-image-2021-12-14-at-06-50-59.jpg" alt="" loading="lazy"></figure>
 <h2>Breaking ground</h2>
 <p>The students met the team of local builders who would construct the lab, and the construction contract was signed. The lab was placed in Kecinan Bay, West Lombok. Local people told the students the bay is a good place for underwater photography because of its rich marine life.</p>
 <p>The students also joined another beach clean-up. Beaches act as a buffer against wind and waves during storms, support local economic activity, and are nursery and nesting areas for fish fry, turtles and seabirds. Removing plastic from them helps protect those habitats.</p>
-<figure class="wide"><img src="../img/whatsapp-image-2021-12-12-at-08-32-39-p-500.jpg" alt="" loading="lazy"></figure>
+<figure class="wide" style="--nat:500px"><img src="../img/whatsapp-image-2021-12-12-at-08-32-39-p-500.jpg" alt="" loading="lazy"></figure>
 <h2>Crowdfunding met</h2>
 <p>In the weeks before, the students ran a crowdfunding campaign to buy the lab&#x27;s equipment: reef tanks in which coral fragments are grown, coral cutting tools and a presentation microscope. Their goal was €5,000. With 167 donors they reached 123% of it, a record at the time for crowdfunding through the TU Delft platform within the Delft Centre for Entrepreneurship minor. Money raised above the goal was put towards the restoration work.</p>
 <p>Companies and organisations also sponsored the project. The current project page acknowledges Sustainable Ocean Alliance for initial funding.</p>
 <h2>Since then</h2>
 <p>The lab was built in 2021 and is run day to day by IBF. It tests micro-fragmentation and the exposure of young corals to higher temperatures in a controlled setting. The Coral Lab project page sets out what it has produced since.</p>
 <p>Related: <a href="../projects/student-projects.html">Coral Lab, Lombok</a> · <a href="../projects/student-projects.html">Field programmes and open innovation</a> · <a href="../projects/ai-benthic-detection.html">Coral reef intelligence</a></p>
-<p><em>Adapted from a post by Maëlle Picout, 16 December 2021.</em></p><h2>Photos</h2><div class="gallery"><figure class=""><img src="../img/tade.png" alt="" loading="lazy"></figure><figure class=""><img src="../img/picture122-p-500.png" alt="" loading="lazy"></figure></div><h3 class="strip-h">With</h3><div class="logos"><span><img src="../img/houd.png" alt="" loading="lazy"></span><span><img src="../img/sloos.png" alt="" loading="lazy"></span><span><img src="../img/ekm23lke2-p-500.png" alt="" loading="lazy"></span><span><img src="../img/s4s.png" alt="" loading="lazy"></span></div></div>
+<p><em>Adapted from a post by Maëlle Picout, 16 December 2021.</em></p><h2>Photos</h2><div class="gallery"><figure class="" style="--nat:1115px"><img src="../img/tade.png" alt="" loading="lazy"></figure><figure class="" style="--nat:500px"><img src="../img/picture122-p-500.png" alt="" loading="lazy"></figure></div><h3 class="strip-h">With</h3><div class="logos"><span><img src="../img/houd.png" alt="" loading="lazy"></span><span><img src="../img/sloos.png" alt="" loading="lazy"></span><span><img src="../img/ekm23lke2-p-500.png" alt="" loading="lazy"></span><span><img src="../img/s4s.png" alt="" loading="lazy"></span></div></div>
   </div>
 </main>
 <footer class="foot"><div class="wrap">

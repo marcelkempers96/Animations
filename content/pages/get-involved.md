@@ -2,8 +2,8 @@
 title: Open calls
 kicker: Get involved
 lead: Students can join as interns or write an MSc thesis with us, and research consortia, restoration organisations and challenge platforms can bring us into a proposal or a challenge.
-hero: 625598dedfb33611391f4f2b_WhatsApp Image 2022-04-07 at 4.13.15 PM.jpeg
-hero_alt: A young woman in a Reef Support T-shirt standing at the water's edge of a tropical bay
+hero: '6092c818ed4c91f58b13938f_Picture 1.jpg'
+hero_alt: Students and the Reef Support team at the YES!Delft Students hackathon
 ---
 
 ## Internships and MSc thesis topics
@@ -38,7 +38,6 @@ hero_alt: A young woman in a Reef Support T-shirt standing at the water's edge o
 
 **How to apply.** [Get in touch](/contact.html) with the format, dates and audience you have in mind.
 
-![Students seated behind a table with laptops at the YES!Delft Students hackathon](uploads/6092c818ed4c91f58b13938f_Picture 1.jpg)
 
 ## Before you write
 

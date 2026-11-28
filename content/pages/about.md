@@ -21,8 +21,6 @@ Most coral and mangrove monitoring still depends on photos and notebooks reviewe
 - **Coastal water:** satellite, sensor and field data combined into indicators and reports; see [remote sensing](/projects/remote-sensing.html).
 - **Open innovation:** the Coral Lab in Lombok, six [open AI challenges](/projects/hackathons.html) since 2021 and [student research](/projects/student-projects.html).
 
-Reef Support does not produce satellite products or carry out physical sampling: satellite water quality products come from Water Insight B.V., autonomous vessels and in-situ collection from RanMarine Technology B.V., and local leadership and field teams from Indonesia Biru Foundation in Lombok and AV Soluciones S.A.S. in Colombia.
-
 ## ESA Copernicus Masters 2020
 
 In December 2020 Reef Support won the Copernicus Prize The Netherlands and, a day later, the Copernicus Masters 2020 Overall Prize. The prize was covered by NOS, Delta, GIM International and others, and co-founder Yohan Runhaar spoke about it on NPO Radio 1 and BNR. Read more in the field note [Reef Support wins the Copernicus Masters 2020 Overall Prize](/news/copernicus-masters-2020.html).
@@ -49,7 +47,6 @@ Indonesia Biru Foundation, Corales de Paz, Water Insight, RanMarine Technology a
 ![TU Delft Aerospace Innovation Hub](uploads/617972ee8d232156e25a4da6_5fdf868cc9f4a43a6dfe5901_aihlogo-p-500.png)
 ![ESA Business Incubation Centre Noordwijk](uploads/644b724853ef61429c272f3d_Logo - ESA BIC Noordwijk - Deep Space-p-500.png)
 ![Copernicus](uploads/5fc6a4fa1c64b4e5cc058520_Copernicus-p-500.png)
-![ClimateLaunchpad](uploads/60af6e77baabf42ea5857427_ClimateLaunchpad-No-Background.png)
 ![Ignition Program](uploads/61794063b0736f94aafe7aa0_500-x-270-px-2.png)
 ![Netherlands AI Coalition](uploads/60f022e0f7141d70eea3f8b3_NLAIC-featured-p-500.png)
 ![Innovation Quarter](uploads/61794670420e0545e55d0f42_Innovation-Quarter-RGB.jpg)
@@ -57,11 +54,13 @@ Indonesia Biru Foundation, Corales de Paz, Water Insight, RanMarine Technology a
 ![ML6](uploads/646e52f3528e409f14a60fda_ml6-logo.jpeg)
 ![Microsoft](uploads/61793a787194dec650aac57d_Microsoft-Logo-p-500.png)
 ![UN Decade of Ocean Science for Sustainable Development](uploads/60b753b7ab288ff425e2d066_unnamed (1).jpg)
+![Everest Analytics](uploads/646e52fdd7083207b34d49a5_Everest Analytics .webp)
+![BlueInvest](uploads/blueinvest image.png)
+![MED-HUBS](uploads/med-hubs.png)
 
 ## Awards
 
 ::logos
-![Copernicus Masters 2020](uploads/5fd0e9b2a122a5299b8c4753_Copernicus Winner Netherlands-p-500.png)
 ![Falling Walls](uploads/60b2de4b556ad2cdbe40e6ed_falling_walls.jpeg)
 ![MT/Sprout](uploads/60d507383ddf2fac143f0d33_148228171_5399648436713779_1992645276798587737_n-p-500.png)
 ![Het Financieele Dagblad](uploads/6044eb867f4f07079b34f59e_1200px-Logo_Het_Financieele_Dagblad.svg-p-500.png)

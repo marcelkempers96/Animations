@@ -6,6 +6,9 @@ hero: coral_out.webp
 hero_alt: Reef photo with coral colonies outlined and coloured by the model, each with a class label and confidence score
 ---
 
+![Animation of a survey frame over the reef, each coral outlined and labelled alive by the model](uploads/652483fee58f1206070e8956_ezgif.com-resize.gif)
+![The model detecting and labelling marine life in a scene: a shark, a jellyfish and fish, each in its own box](uploads/652481a76cefb1681f23dc3b_CV.gif)
+
 ## The problem
 
 Reef surveys produce thousands of photos that divers and scientists still classify by hand, usually by labelling a set of points on each image. That slows reporting and limits how many sites can be monitored. Dense masks, which outline every region of coral, algae or sand in a photo, are what precise cover estimates and long-term change analysis need.

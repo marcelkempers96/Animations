@@ -45,7 +45,7 @@ a:hover { color: #fff; }
 main { padding-bottom: 64px; }
 /* the lead photo sits in the column at its own shape, never cropped */
 .lead-photo { margin: 0 0 30px; }
-.lead-photo img { max-height: 70vh; width: 100%; object-fit: contain; background: #05090e; }
+.lead-photo img { max-height: 70vh; width: auto; max-width: 100%; margin: 0 auto; }
 .hero { height: min(46vh, 440px); overflow: hidden; position: relative; border-bottom: 1px solid var(--rule); }
 .hero img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.9) brightness(0.8); }
 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.85) 100%); }
@@ -80,12 +80,42 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 .foot p { margin: 4px 0; } .foot b { color: var(--ink); } .foot a { color: var(--dim); } .foot a:hover { color: #fff; }
 @media (max-width: 560px) { body { font-size: 14px; } /* the lead photo sits in the column at its own shape, never cropped */
 .lead-photo { margin: 0 0 30px; }
-.lead-photo img { max-height: 70vh; width: 100%; object-fit: contain; background: #05090e; }
+.lead-photo img { max-height: 70vh; width: auto; max-width: 100%; margin: 0 auto; }
 .hero { height: 34vh; } .gallery { grid-template-columns: 1fr 1fr; gap: 8px; } .gallery img { aspect-ratio: 1; } }
 
 .skip { position: absolute; left: -999px; top: 8px; z-index: 9; background: #fff; color: #000; padding: 6px 10px; }
 .skip:focus { left: 12px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* a photo is never shown larger than it is: small ones sit centred at their own width */
+figure.wide img, .lead-photo img { max-width: min(100%, var(--nat, 100%)); margin: 0 auto; }
+figure.wide figcaption { text-align: center; }
+.logos span.dk { background: #0d1a26; }
+.lead-photo img, figure.wide img { width: auto; height: auto; max-height: 72vh; }
+
+/* photos fill the column edge to edge: no side margins, cropped a little if very tall */
+.lead-photo img, figure.wide img { width: 100% !important; max-width: 100% !important; height: auto; max-height: 78vh; object-fit: cover; margin: 0; }
+.gallery img { object-fit: cover !important; background: none; }
+figure.wide figcaption { text-align: left; }
+figure.half { max-width: 58%; margin: 22px auto; } figure.half img { width: 100%; }
+@media (max-width: 560px) { figure.half { max-width: 100%; } }
+
+/* sections read as sections: a rule and air above each heading, bright headings, softer body text */
+.prose h2 { margin: 64px 0 16px; padding-top: 30px; border-top: 1px solid #1b2c3e; font-size: 21px; letter-spacing: 0.01em; color: #fff; }
+.prose h2::before { content: '#'; color: var(--accent); margin-right: 10px; }
+.prose > h2:first-child { margin-top: 30px; }
+.prose h3 { margin: 34px 0 10px; font-size: 16px; color: #e8eef4; }
+.prose p, .prose li { color: #97a9ba; line-height: 1.85; }
+.prose p + p { margin-top: 14px; }
+.prose ul { margin: 18px 0; display: grid; gap: 10px; }
+.prose li { margin: 0; padding-left: 4px; }
+.prose strong { color: #f2c48d; font-weight: 600; }
+.prose a { color: #8fd6e8; }
+.lead { color: #dbe5ee; border-left: 2px solid var(--accent); padding-left: 16px; }
+figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
+.logos a { background: #f4f6f8; border-radius: 6px; height: 78px; display: grid; place-items: center; padding: 10px 14px; transition: transform 0.15s, box-shadow 0.15s; }
+.logos a.dk, .logos span.dk { background: #0d1a26; }
+.logos a:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--accent); }
 </style>
 </head>
 <body>
@@ -105,10 +135,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 <p class="mail">hello@reef.support</p></nav></div>
 <main id="main" tabindex="-1">
   <div class="wrap">
-    <p class="kicker">Contact</p>
+    
     <h1>Contact</h1>
     <p class="lead">We work with restoration organisations, research consortia and coastal authorities. Send a short note on where you work and what you need to measure, and we will reply within five working days.</p>
-    <figure class="lead-photo"><img src="img/roorde-p-800.png" alt="A diver kneeling on the sea floor beside a coral restoration structure"></figure>
+    <figure class="lead-photo" style="--nat:800px"><img src="img/roorde-p-800.png" alt="A diver kneeling on the sea floor beside a coral restoration structure"></figure>
     <div class="prose"><h2>How to reach us</h2>
 <ul><li><strong>Email:</strong> <a href="mailto:hello@reef.support">hello@reef.support</a></li><li><strong>Phone:</strong> <a href="tel:+31641571462">+31 6 41 57 14 62</a></li><li><strong>Registered address:</strong> Reef Support B.V., Herengracht 551, 1017 BW Amsterdam, Netherlands</li><li><strong>Working base:</strong> Delft, Netherlands</li></ul>
 <p>Reef Support B.V. is registered with the Netherlands Chamber of Commerce (KvK) under number 82884064.</p>
@@ -117,7 +147,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 <ul><li>The sites or region you work in, with the country</li><li>The ecosystem: coral reef, mangrove, seagrass or coastal water</li><li>What you need to measure or report, and for whom</li><li>Your timeline, including any field season</li><li>The funding call and deadline, if you are writing a proposal</li></ul>
 <h2>Depending on who you are</h2>
 <ul><li><strong>Restoration organisation.</strong> Tell us which sites you work on, what you plant or restore, and what you need to report and to whom.</li><li><strong>Research consortium or proposal.</strong> Name the funding call and its deadline, the consortium partners, and the role you have in mind for us: monitoring design, data integration, AI analysis or reporting.</li><li><strong>Coastal authority.</strong> Tell us which coastline or water body you are responsible for and which indicators you need to track over time.</li><li><strong>Student or thesis.</strong> Check the <a href="get-involved.html">open calls</a> first, then tell us your programme, university, the period you are available and the topic you would like to work on.</li><li><strong>Press.</strong> Tell us your outlet, your deadline and what the piece is about. Earlier coverage and awards are listed on <a href="about.html">About us</a>.</li></ul>
-<div class="gallery"><figure class=""><img src="img/tade.png" alt="Divers working on coral restoration frames on the sea floor, Lombok" loading="lazy"><figcaption>Divers working on coral restoration frames on the sea floor, Lombok</figcaption></figure><figure class=""><img src="img/whatsapp-image-2022-04-07-at-4-13-14-pm-1.jpg" alt="Divers beside a restoration structure on the reef" loading="lazy"><figcaption>Divers beside a restoration structure on the reef</figcaption></figure></div>
+<div class="gallery"><figure class="" style="--nat:1115px"><img src="img/tade.png" alt="Divers working on coral restoration frames on the sea floor, Lombok" loading="lazy"><figcaption>Divers working on coral restoration frames on the sea floor, Lombok</figcaption></figure><figure class="" style="--nat:1024px"><img src="img/whatsapp-image-2022-04-07-at-4-13-14-pm-1.jpg" alt="Divers beside a restoration structure on the reef" loading="lazy"><figcaption>Divers beside a restoration structure on the reef</figcaption></figure></div>
 <h2>Your message</h2>
 <p>Your message is used only to reply to you and to follow up on your request, as described in our <a href="privacy.html">privacy policy</a>.</p></div>
   </div>

@@ -45,7 +45,7 @@ a:hover { color: #fff; }
 main { padding-bottom: 64px; }
 /* the lead photo sits in the column at its own shape, never cropped */
 .lead-photo { margin: 0 0 30px; }
-.lead-photo img { max-height: 70vh; width: 100%; object-fit: contain; background: #05090e; }
+.lead-photo img { max-height: 70vh; width: auto; max-width: 100%; margin: 0 auto; }
 .hero { height: min(46vh, 440px); overflow: hidden; position: relative; border-bottom: 1px solid var(--rule); }
 .hero img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.9) brightness(0.8); }
 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.85) 100%); }
@@ -80,12 +80,42 @@ figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
 .foot p { margin: 4px 0; } .foot b { color: var(--ink); } .foot a { color: var(--dim); } .foot a:hover { color: #fff; }
 @media (max-width: 560px) { body { font-size: 14px; } /* the lead photo sits in the column at its own shape, never cropped */
 .lead-photo { margin: 0 0 30px; }
-.lead-photo img { max-height: 70vh; width: 100%; object-fit: contain; background: #05090e; }
+.lead-photo img { max-height: 70vh; width: auto; max-width: 100%; margin: 0 auto; }
 .hero { height: 34vh; } .gallery { grid-template-columns: 1fr 1fr; gap: 8px; } .gallery img { aspect-ratio: 1; } }
 
 .skip { position: absolute; left: -999px; top: 8px; z-index: 9; background: #fff; color: #000; padding: 6px 10px; }
 .skip:focus { left: 12px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* a photo is never shown larger than it is: small ones sit centred at their own width */
+figure.wide img, .lead-photo img { max-width: min(100%, var(--nat, 100%)); margin: 0 auto; }
+figure.wide figcaption { text-align: center; }
+.logos span.dk { background: #0d1a26; }
+.lead-photo img, figure.wide img { width: auto; height: auto; max-height: 72vh; }
+
+/* photos fill the column edge to edge: no side margins, cropped a little if very tall */
+.lead-photo img, figure.wide img { width: 100% !important; max-width: 100% !important; height: auto; max-height: 78vh; object-fit: cover; margin: 0; }
+.gallery img { object-fit: cover !important; background: none; }
+figure.wide figcaption { text-align: left; }
+figure.half { max-width: 58%; margin: 22px auto; } figure.half img { width: 100%; }
+@media (max-width: 560px) { figure.half { max-width: 100%; } }
+
+/* sections read as sections: a rule and air above each heading, bright headings, softer body text */
+.prose h2 { margin: 64px 0 16px; padding-top: 30px; border-top: 1px solid #1b2c3e; font-size: 21px; letter-spacing: 0.01em; color: #fff; }
+.prose h2::before { content: '#'; color: var(--accent); margin-right: 10px; }
+.prose > h2:first-child { margin-top: 30px; }
+.prose h3 { margin: 34px 0 10px; font-size: 16px; color: #e8eef4; }
+.prose p, .prose li { color: #97a9ba; line-height: 1.85; }
+.prose p + p { margin-top: 14px; }
+.prose ul { margin: 18px 0; display: grid; gap: 10px; }
+.prose li { margin: 0; padding-left: 4px; }
+.prose strong { color: #f2c48d; font-weight: 600; }
+.prose a { color: #8fd6e8; }
+.lead { color: #dbe5ee; border-left: 2px solid var(--accent); padding-left: 16px; }
+figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
+.logos a { background: #f4f6f8; border-radius: 6px; height: 78px; display: grid; place-items: center; padding: 10px 14px; transition: transform 0.15s, box-shadow 0.15s; }
+.logos a.dk, .logos span.dk { background: #0d1a26; }
+.logos a:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--accent); }
 </style>
 </head>
 <body>
@@ -105,26 +135,25 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--focus); outline
 <p class="mail">hello@reef.support</p></nav></div>
 <main id="main" tabindex="-1">
   <div class="wrap">
-    <p class="kicker">About us</p>
+    
     <h1>About us</h1>
     <p class="lead">Reef Support B.V. is a Dutch marine technology company that builds AI models and monitoring workflows for coral reefs, mangroves and coastal waters, and delivers them with the organisations that work on the water.</p>
-    <figure class="lead-photo"><img src="img/mtsprout-p-1080.jpg" alt="Five members of the Reef Support team standing outdoors in front of trees"></figure>
+    <figure class="lead-photo" style="--nat:1080px"><img src="img/mtsprout-p-1080.jpg" alt="Five members of the Reef Support team standing outdoors in front of trees"></figure>
     <div class="prose"><h2>Who we are</h2>
 <p>Our mission is to connect our digital world with our oceans. Reef Support B.V. was founded in Delft in 2020 by two TU Delft graduates and won the ESA Copernicus Masters Overall Prize the same year. From 2021 to 2023 it was incubated at ESA BIC Noordwijk. A Director of Marine Science reviews the science behind every indicator we propose.</p>
 <p>We are based in Delft and registered in Amsterdam, with project work in Indonesia, Colombia and the Netherlands.</p>
 <h2>What we do</h2>
 <p>Most coral and mangrove monitoring still depends on photos and notebooks reviewed by hand. We make that data faster to analyse and easier to report. Reef Support designs monitoring, integrates partner data, runs AI analysis and produces reporting, while partners hold the field presence and measurement assets.</p>
 <ul><li><strong>Coral reefs:</strong> open AI models such as <a href="projects/ai-benthic-detection.html">Coral AI</a> and <a href="projects/3d-photogrammetry.html">3D photogrammetry</a> for reef surveys and restoration.</li><li><strong>Mangroves and blue carbon:</strong> survival, growth and carbon monitoring for community restoration, with Indonesia Biru Foundation.</li><li><strong>Coastal water:</strong> satellite, sensor and field data combined into indicators and reports; see <a href="projects/remote-sensing.html">remote sensing</a>.</li><li><strong>Open innovation:</strong> the Coral Lab in Lombok, six <a href="projects/hackathons.html">open AI challenges</a> since 2021 and <a href="projects/student-projects.html">student research</a>.</li></ul>
-<p>Reef Support does not produce satellite products or carry out physical sampling: satellite water quality products come from Water Insight B.V., autonomous vessels and in-situ collection from RanMarine Technology B.V., and local leadership and field teams from Indonesia Biru Foundation in Lombok and AV Soluciones S.A.S. in Colombia.</p>
 <h2>ESA Copernicus Masters 2020</h2>
 <p>In December 2020 Reef Support won the Copernicus Prize The Netherlands and, a day later, the Copernicus Masters 2020 Overall Prize. The prize was covered by NOS, Delta, GIM International and others, and co-founder Yohan Runhaar spoke about it on NPO Radio 1 and BNR. Read more in the field note <a href="news/copernicus-masters-2020.html">Reef Support wins the Copernicus Masters 2020 Overall Prize</a>.</p>
-<div class="gallery"><figure class=""><img src="img/copernicus-winner-netherlands-p-500.png" alt="Copernicus Masters 2020 Prize Winner badge for The Netherlands" loading="lazy"><figcaption>Copernicus Masters 2020 Prize Winner badge for The Netherlands</figcaption></figure><figure class=""><img src="img/mtspoutbackup-p-800.jpg" alt="Three members of the team, one holding an award" loading="lazy"><figcaption>Three members of the team, one holding an award</figcaption></figure><figure class=""><img src="img/1-p-500.jpg" alt="Students and the Indonesia Biru Foundation team at the Coral Lab, Lombok" loading="lazy"><figcaption>Students and the Indonesia Biru Foundation team at the Coral Lab, Lombok</figcaption></figure></div>
+<div class="gallery"><figure class="" style="--nat:500px"><img src="img/copernicus-winner-netherlands-p-500.png" alt="Copernicus Masters 2020 Prize Winner badge for The Netherlands" loading="lazy"><figcaption>Copernicus Masters 2020 Prize Winner badge for The Netherlands</figcaption></figure><figure class="" style="--nat:800px"><img src="img/mtspoutbackup-p-800.jpg" alt="Three members of the team, one holding an award" loading="lazy"><figcaption>Three members of the team, one holding an award</figcaption></figure><figure class="" style="--nat:500px"><img src="img/1-p-500.jpg" alt="Students and the Indonesia Biru Foundation team at the Coral Lab, Lombok" loading="lazy"><figcaption>Students and the Indonesia Biru Foundation team at the Coral Lab, Lombok</figcaption></figure></div>
 <p>Other recognition includes Emerging Talent in the Falling Walls Science Summit global call (2023), first prize at Falling Walls Lab Groningen (2021), MT/Sprout 25 under 25 (2021), FD 50 Young Talents (2021), ClimateLaunchpad global finalist (2021) and the Solar Impulse Foundation&#x27;s Efficient Solution label (2021).</p>
 <h2>Partners and funders</h2>
 <p>Indonesia Biru Foundation, Corales de Paz, Water Insight, RanMarine Technology and TU Delft for delivery; WWF Netherlands and Sustainable Ocean Alliance among funders; ESA BIC Noordwijk and other programmes for incubation; FruitPunch AI, OceanHub Africa, Zindi and others for open challenges and research. Infrastructure and data: Amazon Web Services (with Cloudnation), Microsoft AI for Earth, UbiOps, and Copernicus and ESA Sentinel data.</p>
-<div class="logos"><span><img src="img/ibf-logo-2.png" alt="" loading="lazy"></span><span><img src="img/download.png" alt="" loading="lazy"></span><span><img src="img/newlogo.png" alt="" loading="lazy"></span><span><img src="img/screenshot-2025-09-16-at-00-39-04.png" alt="" loading="lazy"></span><span><img src="img/tudelft-p-800.png" alt="" loading="lazy"></span><span><img src="img/frefr.png" alt="" loading="lazy"></span><span><img src="img/soa-logo-blue-transparent-horizontal-2020-1-1.png" alt="" loading="lazy"></span><span><img src="img/logo-fast-p-500.png" alt="" loading="lazy"></span><span><img src="img/5fdf868cc9f4a43a6dfe5901-aihlogo-p-500.png" alt="" loading="lazy"></span><span><img src="img/logo-esa-bic-noordwijk-deep-space-p-500.png" alt="" loading="lazy"></span><span><img src="img/copernicus-p-500.png" alt="" loading="lazy"></span><span><img src="img/climatelaunchpad-no-background.png" alt="" loading="lazy"></span><span><img src="img/500-x-270-px-2.png" alt="" loading="lazy"></span><span><img src="img/nlaic-featured-p-500.png" alt="" loading="lazy"></span><span><img src="img/innovation-quarter-rgb.png" alt="" loading="lazy"></span><span><img src="img/oceanhub-africa-logo1-p-800.png" alt="" loading="lazy"></span><span><img src="img/ml6-logo.png" alt="" loading="lazy"></span><span><img src="img/microsoft-logo-p-500.png" alt="" loading="lazy"></span><span><img src="img/unnamed-1.jpg" alt="" loading="lazy"></span></div>
+<div class="logos"><span><img src="img/ibf-logo-2.png" alt="" loading="lazy"></span><span><img src="img/download.png" alt="" loading="lazy"></span><span><img src="img/newlogo.png" alt="" loading="lazy"></span><span><img src="img/screenshot-2025-09-16-at-00-39-04.png" alt="" loading="lazy"></span><span><img src="img/tudelft-p-800.png" alt="" loading="lazy"></span><span><img src="img/frefr.png" alt="" loading="lazy"></span><span><img src="img/soa-logo-blue-transparent-horizontal-2020-1-1.png" alt="" loading="lazy"></span><span><img src="img/logo-fast-p-500.png" alt="" loading="lazy"></span><span class=dk><img src="img/5fdf868cc9f4a43a6dfe5901-aihlogo-p-500.png" alt="" loading="lazy"></span><span><img src="img/logo-esa-bic-noordwijk-deep-space-p-500.png" alt="" loading="lazy"></span><span><img src="img/copernicus-p-500.png" alt="" loading="lazy"></span><span><img src="img/500-x-270-px-2.png" alt="" loading="lazy"></span><span><img src="img/nlaic-featured-p-500.png" alt="" loading="lazy"></span><span><img src="img/innovation-quarter-rgb.png" alt="" loading="lazy"></span><span><img src="img/oceanhub-africa-logo1-p-800.png" alt="" loading="lazy"></span><span><img src="img/ml6-logo.png" alt="" loading="lazy"></span><span><img src="img/microsoft-logo-p-500.png" alt="" loading="lazy"></span><span><img src="img/unnamed-1.jpg" alt="" loading="lazy"></span><span><img src="img/everest-analytics.png" alt="" loading="lazy"></span><span><img src="img/blueinvest-image.png" alt="" loading="lazy"></span><span class=dk><img src="img/med-hubs.png" alt="" loading="lazy"></span></div>
 <h2>Awards</h2>
-<div class="logos"><span><img src="img/copernicus-winner-netherlands-p-500.png" alt="" loading="lazy"></span><span><img src="img/falling-walls.jpg" alt="" loading="lazy"></span><span><img src="img/148228171-5399648436713779-1992645276798587737-n-p-500.png" alt="" loading="lazy"></span><span><img src="img/1200px-logo-het-financieele-dagblad-svg-p-500.png" alt="" loading="lazy"></span><span><img src="img/climatelaunchpad-no-background.png" alt="" loading="lazy"></span><span><img src="img/dsada-p-500.png" alt="" loading="lazy"></span></div>
+<div class="logos"><span><img src="img/falling-walls.jpg" alt="" loading="lazy"></span><span><img src="img/148228171-5399648436713779-1992645276798587737-n-p-500.png" alt="" loading="lazy"></span><span><img src="img/1200px-logo-het-financieele-dagblad-svg-p-500.png" alt="" loading="lazy"></span><span><img src="img/climatelaunchpad-no-background.png" alt="" loading="lazy"></span><span><img src="img/dsada-p-500.png" alt="" loading="lazy"></span></div>
 <h2>In the media</h2>
 <p>Press, radio, television and talks since the Copernicus Masters prize. Some older coverage describes plans and early prototypes from 2020 and 2021. See also <a href="news/media-roundup-2021-2023.html">Talks, interviews and coverage, 2021 to 2023</a>.</p>
 <div class="logos"><span><img src="img/nos.png" alt="" loading="lazy"></span><span><img src="img/npo-radio1-p-1600.png" alt="" loading="lazy"></span><span><img src="img/bnr.png" alt="" loading="lazy"></span><span><img src="img/5uurshow-p-500.png" alt="" loading="lazy"></span><span><img src="img/ad-p-500.jpg" alt="" loading="lazy"></span><span><img src="img/omroepwest.png" alt="" loading="lazy"></span><span><img src="img/delta-tu-delft.png" alt="" loading="lazy"></span><span><img src="img/esa-p-500.png" alt="" loading="lazy"></span><span><img src="img/gim-international.png" alt="" loading="lazy"></span><span><img src="img/nso.png" alt="" loading="lazy"></span><span><img src="img/azo.png" alt="" loading="lazy"></span><span><img src="img/gisuser.png" alt="" loading="lazy"></span><span><img src="img/newsbreak-p-500.png" alt="" loading="lazy"></span><span><img src="img/cceit.png" alt="" loading="lazy"></span><span><img src="img/dsadsa-p-500.png" alt="" loading="lazy"></span><span><img src="img/asdasd.png" alt="" loading="lazy"></span><span><img src="img/your-soldier.png" alt="" loading="lazy"></span><span><img src="img/wrh2vqpw.jpg" alt="" loading="lazy"></span><span><img src="img/cc-logo-temp-bruin-transp-200px-1.png" alt="" loading="lazy"></span><span><img src="img/logo.png" alt="" loading="lazy"></span></div>
