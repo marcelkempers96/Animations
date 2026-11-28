@@ -178,6 +178,7 @@ input[type="range"]:active::-webkit-slider-thumb { border-width: 8px; }
 .progress { height: 2px; background: var(--rule); flex: none; }
 .progress i { display: block; height: 100%; width: 0; background: var(--dim); }
 @media (min-width: 900px) { .panel { flex-basis: 30%; } .code { font-size: 12px; } }
+@media (min-width: 900px) { [data-sc="carib"] { display: none; } }   /* the Caribbean is on phones only */
 </style>
 
 <div class="app" id="app">
@@ -194,35 +195,24 @@ input[type="range"]:active::-webkit-slider-thumb { border-width: 8px; }
     <div class="shade" id="menuShade"></div>
     <nav id="menuNav" aria-label="Reef Support">
       <img id="menuLogo" alt="Reef Support">
-      <h4><a href="work.html">Work</a></h4>
+      <h4><a href="projects/index.html">Projects</a></h4>
       <ul>
-        <li><a href="work/coral-reefs.html">Coral reef intelligence</a></li>
-        <li><a href="work/mangroves-blue-carbon.html">Mangroves and blue carbon</a></li>
-        <li><a href="work/coastal-water.html">Coastal water and earth observation</a></li>
-        <li><a href="work/field-programmes.html">Field programmes and open innovation</a></li>
+        <li><a href="projects/3d-photogrammetry.html">3D photogrammetry</a></li>
+        <li><a href="projects/ai-benthic-detection.html">AI benthic detection</a></li>
+        <li><a href="projects/remote-sensing.html">Remote sensing &amp; Earth observation</a></li>
+        <li><a href="projects/hackathons.html">Hackathons</a></li>
+        <li><a href="projects/student-projects.html">Student projects</a></li>
+        <li><a href="projects/index.html">All projects</a></li>
+      </ul>
+      <hr>
+      <h4>Get involved</h4>
+      <ul>
+        <li><a href="get-involved.html">Open calls<small>Students, research partners, challenge partners</small></a></li>
       </ul>
       <hr>
       <ul>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="insights.html">Insights<small>Field notes and news</small></a></li>
-      </ul>
-      <hr>
-      <h4><a href="research.html">Research</a></h4>
-      <ul>
-        <li><a href="research/open-source.html">Open source<small>Coral AI on Hugging Face</small></a></li>
-        <li><a href="research/publications.html">Publications</a></li>
-        <li><a href="research/hackathons.html">Hackathons</a></li>
-        <li><a href="research/methods.html">Methods</a></li>
-      </ul>
-      <hr>
-      <h4><a href="about.html">About</a></h4>
-      <ul>
-        <li><a href="about/partners.html">Partners</a></li>
-        <li><a href="about/media.html">Awards and media</a></li>
-        <li><a href="about/opportunities.html">Opportunities<small>Internships, thesis topics, proposals</small></a></li>
+        <li><a href="about.html">About us</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a href="search.html">Search</a></li>
       </ul>
       <p class="mail">hello@reef.support</p>
     </nav>
@@ -279,17 +269,17 @@ input[type="range"]:active::-webkit-slider-thumb { border-width: 8px; }
 
       <h3>Four areas of work</h3>
       <ul class="work">
-        <li><b><a href="work/coral-reefs.html">Coral reef intelligence</a></b><span>Open AI models and 3D photogrammetry for reef surveys and restoration.</span></li>
-        <li><b><a href="work/mangroves-blue-carbon.html">Mangroves and blue carbon</a></b><span>Survival, growth and carbon monitoring for community restoration.</span></li>
-        <li><b><a href="work/coastal-water.html">Coastal water and earth observation</a></b><span>Satellite, sensor and field data combined into indicators and reports.</span></li>
-        <li><b><a href="work/field-programmes.html">Field programmes and open innovation</a></b><span>Coral Lab, open AI challenges and student research with partners.</span></li>
+        <li><b><a href="projects/ai-benthic-detection.html">Coral reef intelligence</a></b><span>Open AI models and 3D photogrammetry for reef surveys and restoration.</span></li>
+        <li><b><a href="projects/index.html">Mangroves and blue carbon</a></b><span>Survival, growth and carbon monitoring for community restoration.</span></li>
+        <li><b><a href="projects/remote-sensing.html">Coastal water and earth observation</a></b><span>Satellite, sensor and field data combined into indicators and reports.</span></li>
+        <li><b><a href="projects/student-projects.html">Field programmes and open innovation</a></b><span>Coral Lab, open AI challenges and student research with partners.</span></li>
       </ul>
 
       <h3>Work with us</h3>
       <ul class="calls">
-        <li><b><a href="about/opportunities.html">Internships and thesis topics</a></b><span>Coral image segmentation, 3D photogrammetry, mangrove monitoring and satellite water quality.</span></li>
-        <li><b><a href="about/opportunities.html">Partnering on proposals</a></b><span>Bring us in as the data and AI partner for monitoring design, data integration and reporting.</span></li>
-        <li><b><a href="research/open-source.html">Coral AI</a></b><span>Our open segmentation model for reef survey photos, on Hugging Face under an MIT licence.</span></li>
+        <li><b><a href="get-involved.html">Internships and thesis topics</a></b><span>Coral image segmentation, 3D photogrammetry, mangrove monitoring and satellite water quality.</span></li>
+        <li><b><a href="get-involved.html">Partnering on proposals</a></b><span>Bring us in as the data and AI partner for monitoring design, data integration and reporting.</span></li>
+        <li><b><a href="projects/ai-benthic-detection.html">Coral AI</a></b><span>Our open segmentation model for reef survey photos, on Hugging Face under an MIT licence.</span></li>
       </ul>
 
       <h3>Contact us</h3>
@@ -2928,7 +2918,7 @@ function podSpace(dt) {
 const BRINGS = [];
 function ringDirector(dt) {
   const L = animals[0];
-  if (L.ringT === undefined) L.ringT = -10;
+  if (L.ringT === undefined) L.ringT = -5;                      // the first roll about five seconds in
   L.ringT += dt;
   const t = L.ringT;
   if (t < 0) { L.spin = 0; L.slow = 0; return; }
@@ -3636,7 +3626,7 @@ new ResizeObserver(resize).observe(stage);
 if (document.fonts) document.fonts.ready.then(resize);
 {
   const fromHash = location.hash.slice(1);
-  setScene(SCENES[fromHash] ? fromHash : 'reef');      // everyone arrives on the reef
+  setScene(SCENES[fromHash] && !(fromHash === 'carib' && window.innerWidth >= 900) ? fromHash : window.innerWidth >= 900 ? 'dolphins' : 'reef');   // desktops open on the dolphin, phones on the reef
 }
 const hud = { spd: document.getElementById('spd'), hz: document.getElementById('hz'), dep: document.getElementById('dep'), chars: document.getElementById('chars') };
 let last = performance.now(), frame = 0;

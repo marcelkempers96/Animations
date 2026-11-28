@@ -11,6 +11,9 @@ related:
   - /work/field-programmes
   - /work/coral-reefs
 source: coral-lab-part-1.html; coral-lab.html
+skip: ['61bbbac4e287fffd83bcb6c5_tade.PNG', '61bbbec0e89f500608f6dbd7_houd.png', '61bbbedae81417e918387e58_sloos.png', '61bbbee6fa07e30e8086bdce_ekm23lke2-p-500.png', '61bbbeae882e343445e38111_s4s.png', '61bbbab3d3a83e7a523bf844_roorde-p-800.png']
+logos: ['62253e3e1324d8aac92a4e00_100472512_2102707079873551_7198351925236989952_n-p-800.jpeg', '5fc279721c29731da1f39d9f_TUDelft-p-800.png']
+cover: '61a15fc7b2eb07dd5f360393_1-p-500.jpeg'
 ---
 
 This is the first of two field notes from 2021 on how the Coral Lab in Lombok began. The lab now runs day to day under Indonesia Biru Foundation (IBF).

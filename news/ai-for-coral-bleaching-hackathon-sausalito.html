@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI for Coral Bleaching hackathon in Sausalito, California · Reef Support</title>
+<meta name="description" content="As challenge owner at Sustainable Ocean Alliance&#x27;s 2022 hackathon, our team used k-means segmentation to estimate live coral cover and bleaching extent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<style>:root { --sea: #000; --ink: #d3dde8; --dim: #6a7f95; --faint: #304256; --rule: #132233; --focus: #8fd6e8; --accent: #f6a23a;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { background: var(--sea); }
+body { margin: 0; background: radial-gradient(120% 60% at 50% 0%, #0a1a28 0%, #000 60%) fixed, var(--sea); color: var(--ink); font-family: var(--mono); font-size: 15px; line-height: 1.7; }
+[hidden] { display: none !important; }
+a { color: var(--focus); text-underline-offset: 3px; }
+a:hover { color: #fff; }
+.top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; height: 52px;
+  padding: 0 max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  background: linear-gradient(180deg, rgba(0,0,0,0.92), rgba(0,0,0,0.6)); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); }
+.brand img { height: 24px; width: auto; display: block; filter: brightness(1.45); }
+.burger { position: relative; z-index: 7; width: 34px; height: 34px; display: grid; place-content: center; gap: 4px; background: none; border: 0; cursor: pointer; padding: 0; }
+.burger i { display: block; width: 18px; height: 1.5px; background: var(--ink); opacity: 0.85; transition: transform 0.3s, opacity 0.3s; }
+.burger:focus-visible { outline: 1px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+.menu-open .burger i:nth-child(1) { transform: translateY(5.5px) rotate(45deg); }
+.menu-open .burger i:nth-child(2) { opacity: 0; }
+.menu-open .burger i:nth-child(3) { transform: translateY(-5.5px) rotate(-45deg); }
+.menu { position: fixed; inset: 0; z-index: 6; pointer-events: none; }
+.menu .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 100%); opacity: 0; transition: opacity 0.4s; }
+.menu nav { position: absolute; top: 0; right: 0; bottom: 0; width: min(320px, 86vw); overflow: auto;
+  padding: calc(60px + env(safe-area-inset-top, 0px)) max(22px, env(safe-area-inset-right, 0px)) 28px 26px;
+  background: linear-gradient(160deg, rgba(10,26,40,0.97) 0%, rgba(4,10,18,0.97) 55%, rgba(0,0,0,0.98) 100%);
+  border-left: 1px solid var(--rule); transform: translateX(102%); transition: transform 0.45s cubic-bezier(.2,.8,.2,1); }
+.menu-open .menu { pointer-events: auto; } .menu-open .menu .shade { opacity: 1; } .menu-open .menu nav { transform: none; }
+.menu img { height: 24px; width: auto; filter: brightness(1.45); margin-bottom: 18px; }
+.menu h4 { font-size: 10px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin: 0 0 8px; }
+.menu h4 a { color: inherit; text-decoration: none; padding: 0; }
+.menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.menu a { display: block; color: var(--ink); text-decoration: none; font-size: 13px; padding: 6px 0; opacity: 0.88; }
+.menu a:hover, .menu a[aria-current] { opacity: 1; color: #fff; }
+.menu a[aria-current]::before { content: '> '; color: var(--accent); }
+.menu a small { display: block; color: var(--dim); font-size: 10.5px; margin-top: 1px; }
+.menu hr { border: 0; border-top: 1px solid var(--rule); margin: 18px 0; }
+.menu .mail { color: var(--dim); font-size: 11px; margin-top: 10px; }
+main { padding-bottom: 64px; }
+/* the lead photo sits in the column at its own shape, never cropped */
+.lead-photo { margin: 0 0 30px; }
+.lead-photo img { max-height: 70vh; width: 100%; object-fit: contain; background: #05090e; }
+.hero { height: min(46vh, 440px); overflow: hidden; position: relative; border-bottom: 1px solid var(--rule); }
+.hero img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(0.9) brightness(0.8); }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.85) 100%); }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+.kicker { margin: 36px 0 6px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0 0 14px; font-size: clamp(26px, 4.6vw, 42px); line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
+.lead { font-size: 16.5px; color: #b9c8d6; margin: 0 0 28px; max-width: 68ch; }
+.prose h2 { margin: 44px 0 10px; font-size: 19px; font-weight: 600; color: #fff; }
+.prose h2::before { content: '# '; color: var(--faint); }
+.prose h3 { margin: 28px 0 8px; font-size: 15.5px; font-weight: 600; color: #fff; }
+.prose p, .prose li { color: #c3cfdb; max-width: 72ch; }
+.prose ul { padding-left: 1.2em; } .prose li { margin: 4px 0; } .prose li::marker { color: var(--accent); }
+.prose strong { color: #fff; font-weight: 600; }
+figure { margin: 22px 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #0a0f15; }
+figcaption { font-size: 12px; color: var(--dim); margin-top: 6px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin: 22px 0; }
+.gallery figure { margin: 0; }
+.gallery img { aspect-ratio: 4 / 3; object-fit: contain; background: #05090e; }
+.strip-h { font-size: 11px !important; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim) !important; margin-top: 36px !important; }
+.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin: 18px 0 28px; }
+.logos span { background: #f4f6f8; border-radius: 6px; height: 78px; display: grid; place-items: center; padding: 10px 14px; }
+.logos img { max-width: 100%; max-height: 56px; width: auto; height: auto; object-fit: contain; border: 0; background: none; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 10px; }
+.card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; background: rgba(10,22,34,0.55); padding-bottom: 14px; transition: border-color 0.2s, transform 0.2s; }
+.card:hover { border-color: var(--faint); transform: translateY(-2px); color: var(--ink); }
+.card img, .card .noimg { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 30%; display: block; background: #0a141e; }
+.card .k { font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); padding: 4px 14px 0; }
+.card b { font-weight: 600; color: #fff; padding: 0 14px; line-height: 1.35; }
+.card span:last-child { font-size: 13px; color: #9fb0c0; padding: 0 14px; }
+.foot { border-top: 1px solid var(--rule); padding: 28px 0 40px; font-size: 12px; color: var(--dim); }
+.foot p { margin: 4px 0; } .foot b { color: var(--ink); } .foot a { color: var(--dim); } .foot a:hover { color: #fff; }
+@media (max-width: 560px) { body { font-size: 14px; } /* the lead photo sits in the column at its own shape, never cropped */
+.lead-photo { margin: 0 0 30px; }
+.lead-photo img { max-height: 70vh; width: 100%; object-fit: contain; background: #05090e; }
+.hero { height: 34vh; } .gallery { grid-template-columns: 1fr 1fr; gap: 8px; } .gallery img { aspect-ratio: 1; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html" aria-label="Reef Support home"><img src="../assets/reef-support-logo.png" alt="Reef Support"></a>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuNav"><i></i><i></i><i></i></button>
+</header>
+<div class="menu" id="menu"><div class="shade" id="menuShade"></div><nav id="menuNav" aria-label="Reef Support"><img src="../assets/reef-support-logo.png" alt="Reef Support">
+<h4><a href="../projects/index.html">Projects</a></h4>
+<ul><li><a href="../projects/3d-photogrammetry.html">3D photogrammetry</a></li><li><a href="../projects/ai-benthic-detection.html">AI benthic detection</a></li><li><a href="../projects/remote-sensing.html">Remote sensing &amp; Earth observation</a></li><li><a href="../projects/hackathons.html">Hackathons</a></li><li><a href="../projects/student-projects.html">Student projects</a></li><li><a href="../projects/index.html">All projects</a></li></ul>
+<hr>
+<h4>Get involved</h4>
+<ul><li><a href="../get-involved.html">Open calls<small>Students, research partners, challenge partners</small></a></li></ul>
+<hr>
+<ul><li><a href="../about.html">About us</a></li><li><a href="../contact.html">Contact</a></li><li><a href="../news/index.html">Field notes</a></li></ul>
+<p class="mail">hello@reef.support</p></nav></div>
+<main>
+  <div class="wrap">
+    <p class="kicker">Event · Field programmes and open innovation · 2023-03-17</p>
+    <h1>AI for Coral Bleaching hackathon in Sausalito, California</h1>
+    <p class="lead">As challenge owner at Sustainable Ocean Alliance&#x27;s 2022 hackathon, our team used k-means segmentation to estimate live coral cover and bleaching extent.</p>
+    <figure class="lead-photo"><img src="../img/screenshot-2023-03-17-at-19-36-06.png" alt="AI for Coral Bleaching hackathon in Sausalito, California"></figure>
+    <div class="prose"><p>In 2022 Reef Support was challenge owner of the AI for Coral Bleaching hackathon in Sausalito, California, run with Sustainable Ocean Alliance and The Nature Conservancy. The challenge asked how AI could speed up the detection of coral bleaching in reef photos.</p>
+<p>Each organisation brought something different. The Nature Conservancy brought its experience in coral reef conservation and management. Sustainable Ocean Alliance, a youth-led organisation working on ocean sustainability, provided the platform for young innovators. Reef Support set the challenge.</p>
+<figure class="wide"><img src="../img/screenshot-2023-03-17-at-19-26-26.png" alt="" loading="lazy"></figure>
+<h2>The team</h2>
+<p>The Reef Support team brought together six people with different skills:</p>
+<ul><li>Hannah Lochan, marine biologist, based in Trinidad and Tobago</li><li>Violet Sinnarkar, data scientist</li><li>Tosha Grantham, creative consultant and citizen scientist</li><li>Alex Merkle-Raymond, business analyst and research administrator</li><li>Xander Peterson, technologist and data visualiser</li><li>Erika Woolsey, PhD, marine biologist and designer</li></ul>
+<p>Team members from small islands brought first-hand knowledge of local conditions. The marine biologists could judge quickly which available datasets were good enough to use.</p>
+<h2>What the team built</h2>
+<p>The team first looked at the state of reefs, the datasets available and the use case for bleaching detection, drawing on online databases, field studies and citizen science sources.</p>
+<p>Violet, Hannah and Xander then built a baseline model. It used k-means segmentation, an unsupervised method that groups pixels by colour and texture. By identifying the clusters that represent live coral and those that represent bleached coral, the model estimated live coral cover and the extent of bleaching in each image. It was trained on a small set of images of healthy and bleached corals.</p>
+<p>To check it, the team labelled about 100 images by hand, recording the actual share of live and bleached coral, and compared these with the model&#x27;s estimates. The hand labels were used to refine the results.</p>
+<p>The team also built a simple front end for uploading a coral photo and getting a result, and prepared a pitch on how such a tool could support reef monitoring through partnerships with local NGOs and government agencies.</p>
+<h2>Result</h2>
+<p>The team did not win the final prize, but left a baseline model for bleaching detection that we planned to keep refining.</p>
+<p>We thank Tamaki Bieri of The Nature Conservancy for her guidance during the event.</p>
+<h2>Where it led</h2>
+<p>The 2022 hackathon is one of six open AI challenges we have run since 2021. The approaches tested in these challenges fed into Coral AI, the open segmentation model we now publish on Hugging Face. Coral AI labels coral, algae, rubble and sand; it does not forecast bleaching or issue alerts.</p>
+<p>Related: <a href="../research/hackathons.html">Hackathons</a> · <a href="../work/field-programmes.html">Field programmes and open innovation</a> · <a href="../projects/coral-ai.html">Coral AI</a></p>
+<p><em>Adapted from a post by Marcel Kempers, 17 March 2023.</em></p><h2>Photos</h2><div class="gallery"><figure class=""><img src="../img/screenshot-2023-03-17-at-19-28-09-p-800.png" alt="" loading="lazy"></figure><figure class=""><img src="../img/screenshot-2023-03-17-at-19-29-15.png" alt="" loading="lazy"></figure></div></div>
+  </div>
+</main>
+<footer class="foot"><div class="wrap">
+  <p><b>Reef Support</b> connects our digital world with our oceans.</p>
+  <p>hello@reef.support · +31 6 41 57 14 62 · Herengracht 551, 1017 BW Amsterdam</p>
+  <p><a href="../index.html">ASCII sea</a> · <a href="../projects/index.html">Projects</a> · <a href="../get-involved.html">Get involved</a> · <a href="../about.html">About us</a> · <a href="../contact.html">Contact</a> · <a href="https://www.linkedin.com/company/reefsupport/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/reefsupport" target="_blank" rel="noopener">GitHub</a> · <a href="https://huggingface.co/reefsupport" target="_blank" rel="noopener">Hugging Face</a></p>
+  <p class="legal"><a href="../privacy.html">Privacy</a> · <a href="../cookies.html">Cookies</a> · <a href="../accessibility.html">Accessibility</a> · <a href="../terms.html">Terms</a> · Reef Support B.V. · KvK 82884064</p>
+</div></footer>
+<script>
+const app = document.body, burger = document.getElementById('burger');
+const setMenu = o => { app.classList.toggle('menu-open', o); burger.setAttribute('aria-expanded', String(o)); };
+burger.addEventListener('click', () => setMenu(!app.classList.contains('menu-open')));
+document.getElementById('menuShade').addEventListener('click', () => setMenu(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+</script>
+</body>
+</html>

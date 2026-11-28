@@ -11,6 +11,9 @@ related:
   - /about
   - /work/coastal-water
 source: articles.html; audio.html; video.html
+images: ['5fd0e9b2a122a5299b8c4753_Copernicus Winner Netherlands-p-500.png']
+logos: ['5fc6a4fa1c64b4e5cc058520_Copernicus-p-500.png', '5fdb9f3eb4cce73565594291_ESA-p-500.png', '5fdb9b2f9a8393e160b39b03_NSO.png', '5fdb9dcf08652f650e3f57c4_Azo.png']
+cover: '5fd0e9b2a122a5299b8c4753_Copernicus Winner Netherlands-p-500.png'
 ---
 
 In December 2020 Reef Support won two prizes in the Copernicus Masters, the European Space Agency-backed earth observation competition, then in its tenth edition. The company had been founded in Delft by two TU Delft graduates earlier that year.

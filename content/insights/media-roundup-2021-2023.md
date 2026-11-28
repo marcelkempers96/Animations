@@ -12,6 +12,8 @@ related:
   - /projects/coral-ai
   - /research/hackathons
 source: articles.html; audio.html; video.html; press.html
+all_logos: true
+cover: '5fdb93d387ca325b40a2fd8c_Media.png'
 ---
 
 After the Copernicus Masters prize in December 2020, the team was invited to speak at conferences, on podcasts and in the press. This round-up brings together the items from the previous site's press, audio and video pages, with later coverage from the awards and media page. Some older items describe plans and early prototypes from 2020 and 2021; our current work is described on the Work pages.

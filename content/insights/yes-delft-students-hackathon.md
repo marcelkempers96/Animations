@@ -11,6 +11,7 @@ related:
   - /work/field-programmes
   - /about/opportunities
 source: blog-hackathon.html
+cover: '6092c818ed4c91f58b13938f_Picture 1.jpg'
 ---
 
 This is a dated note from April 2021, the first of the six open challenges listed on our hackathons page. The case reflected the company's plans at the time, which were built around divers sending in their own reef photos. Our work has changed since then; current work is described on the Work and Research pages.

@@ -11,6 +11,7 @@ related:
   - /projects/coral-ai
   - /research/open-source
 source: ai-for-coral-reefs-monitoring.html
+images: ['60e5ee8c61fd5df514b53bfa_Layer 3-p-500.png']
 ---
 
 In September 2021 Reef Support and FruitPunch AI, also based in the Netherlands, announced AI for Coral Reefs, an open challenge for data scientists, developers and AI students. It ran from October to December 2021. This note describes the challenge as it was set up.

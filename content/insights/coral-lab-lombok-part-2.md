@@ -11,6 +11,7 @@ related:
   - /work/field-programmes
   - /work/coral-reefs
 source: coral-lab-part-2.html
+cover: '61bbbc9393c160baae72abc9_WhatsApp Image 2021-12-08 at 03.23.41 (1)-p-1080.jpeg'
 ---
 
 This is the second of two field notes from 2021 on how the Coral Lab in Lombok began. In [part 1](/insights/coral-lab-lombok-part-1), four TU Delft students from the Delft Centre for Entrepreneurship minor arrived on Lombok to design and help build a land-based coral lab with Indonesia Biru Foundation (IBF). The partners' target was to restore 500 m² of reef.

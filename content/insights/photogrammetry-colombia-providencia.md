@@ -11,6 +11,8 @@ related:
   - /work/coral-reefs
   - /research/publications
 source: blog-3d-photogrammetry-colombia.html
+logos: ['6555e380aec7caa690f72a76_download.png']
+cover: '6555e825eebcc03678e75dc3_Copy of Photomosaics.png'
 ---
 
 Measuring the health of a coral reef is still slow, manual work. In Colombia, a single assessment has typically needed a team of five or six divers making one-hour inspections two or three times a day, over several days. Few restoration organisations can afford to repeat that every year.
