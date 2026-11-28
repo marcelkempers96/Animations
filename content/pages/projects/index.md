@@ -30,6 +30,8 @@ The company began with the Copernicus Masters 2020 Overall Prize. Algae Tracker,
 
 [Remote sensing and earth observation](/projects/remote-sensing.html)
 
+::band uploads/628cd38d9ae4432c234fef09_teddie-humaam-_wS3cYWHLZg-unsplash.jpg
+
 ## Hackathons
 
 Six open AI challenges since 2021 on coral image classification, segmentation and bleaching, with FruitPunch AI, Sustainable Ocean Alliance, OceanHub Africa, Zindi and others. The approaches tested fed into Coral AI.
@@ -43,6 +45,8 @@ The Coral Lab in Lombok was built in 2021 with Indonesia Biru Foundation and fou
 [Student projects](/projects/student-projects.html)
 
 ![Two students and members of the Indonesia Biru Foundation team holding the signed build contract for the Coral Lab](uploads/61bbbc9393c160baae72abc9_WhatsApp Image 2021-12-08 at 03.23.41 (1)-p-1080.jpeg)
+
+::band uploads/64146c7f6e0e2d7fb88a7116_karl-callwood-V1E50jFyaSM-unsplash.jpg
 
 ## Individual projects
 

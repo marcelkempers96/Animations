@@ -116,6 +116,12 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .logos a { background: #f4f6f8; border-radius: 6px; height: 78px; display: grid; place-items: center; padding: 10px 14px; transition: transform 0.15s, box-shadow 0.15s; }
 .logos a.dk, .logos span.dk { background: #0d1a26; }
 .logos a:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--accent); }
+
+/* photo bands: a wide strip of reef between long sections of text */
+.band { margin: 56px calc(50% - min(50vw, 640px)) 8px; height: clamp(180px, 26vw, 320px); overflow: hidden; border-radius: 6px; }
+.band img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
+figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
 </style>
 </head>
 <body>
@@ -151,6 +157,7 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 <h2>Remote sensing and earth observation</h2>
 <p>The company began with the Copernicus Masters 2020 Overall Prize. Algae Tracker, Plastic Tracker and a coastal GIS tool tested satellite detection, and today we combine partner satellite products with sensor and field data into indicators and reports.</p>
 <p><a href="../projects/remote-sensing.html">Remote sensing and earth observation</a></p>
+<div class="band"><img src="../img/teddie-humaam-ws3cywhlzg-unsplash.jpg" alt="" loading="lazy"></div>
 <h2>Hackathons</h2>
 <p>Six open AI challenges since 2021 on coral image classification, segmentation and bleaching, with FruitPunch AI, Sustainable Ocean Alliance, OceanHub Africa, Zindi and others. The approaches tested fed into Coral AI.</p>
 <p><a href="../projects/hackathons.html">Hackathons</a></p>
@@ -158,6 +165,7 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 <p>The Coral Lab in Lombok was built in 2021 with Indonesia Biru Foundation and four TU Delft students. We also host MSc theses and student research that end in open methods and models.</p>
 <p><a href="../projects/student-projects.html">Student projects</a></p>
 <figure class="wide" style="--nat:1080px"><img src="../img/whatsapp-image-2021-12-08-at-03-23-41-1-p-1080.jpg" alt="Two students and members of the Indonesia Biru Foundation team holding the signed build contract for the Coral Lab" loading="lazy"><figcaption>Two students and members of the Indonesia Biru Foundation team holding the signed build contract for the Coral Lab</figcaption></figure>
+<div class="band"><img src="../img/karl-callwood-v1e50jfyasm-unsplash.jpg" alt="" loading="lazy"></div>
 <h2>Individual projects</h2>
 <ul><li><strong>Coral AI</strong> (global, 2021 to now, ongoing). Open segmentation model that turns reef survey photos into coral cover estimates, published on Hugging Face. <a href="../projects/ai-benthic-detection.html">More</a></li><li><strong>3D photogrammetry for reef restoration</strong> (Colombia, 2023, completed). A twin-camera rig and 3D reef models for restoration monitoring with Corales de Paz. <a href="../projects/3d-photogrammetry.html">More</a></li><li><strong>Coral Lab, Lombok</strong> (Indonesia, 2021 to now, ongoing). Land-based coral lab in Kecinan Bay, West Lombok, built with IBF and four TU Delft students and run by IBF. <a href="../projects/student-projects.html">More</a></li><li><strong>Mangrove AI</strong> (Indonesia, ongoing). Field records and models for mangrove survival, growth and carbon estimates. <a href="../projects/ai-benthic-detection.html">More</a></li><li><strong>Akar Biru Lombok</strong> (Indonesia, ongoing). IBF&#x27;s community mangrove programme with women-majority cooperatives, led by Indonesia Biru Foundation, with Reef Support as technical partner. Selected as a GRP Innovation Challenge finalist.</li><li><strong>Algae Tracker</strong> (Europe, 2022 to now, ongoing R&amp;D). Detection of bloom indicators from Copernicus Sentinel-2 and Sentinel-3 imagery. <a href="../projects/remote-sensing.html">More</a></li><li><strong>Plastic Tracker</strong> (Netherlands and Romania, 2022 to 2023, closed). Satellite detection of floating debris in rivers and coastal water, with two case studies. <a href="../projects/remote-sensing.html">More</a></li><li><strong>Coastal GIS and satellite data tool</strong> (global, 2021 to 2023, superseded). The first earth observation product, showing coastal ocean and weather conditions from satellite data. <a href="../projects/remote-sensing.html">More</a></li><li><strong>Open AI challenges</strong> (2021 to 2023). Six challenges, from YES!Delft Students to IndabaX South Africa. <a href="../projects/hackathons.html">More</a></li></ul>
 <h2>Planning monitoring for a reef, mangrove or coastal site?</h2>

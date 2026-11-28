@@ -229,6 +229,20 @@ def render(md, rel, pool=None):
         l = line.rstrip(); st = l.strip()
         if st == '::logos':
             flush(); logo_mode[0] = True; continue
+        bm = re.match(r'::band\s+uploads/(.+)$', st)              # a wide photo strip between sections
+        if bm:
+            flush(); f = find(bm.group(1))
+            if f: out.append(f'<div class="band"><img src="{rel + web(f)}" alt="" loading="lazy"></div>')
+            continue
+        vm = re.match(r'::video\s+uploads/(.+?)(?:\s+"(.*)")?$', st)   # a short screen recording
+        if vm:
+            flush(); f = find(vm.group(1))
+            if f:
+                path = 'img/' + re.sub(r'[^a-z0-9.]+', '-', re.sub(r'^[0-9a-f]{24}_', '', f).lower())
+                for o in OUTS: os.makedirs(os.path.join(o, 'img'), exist_ok=True); shutil.copy2(os.path.join(UP, f), os.path.join(o, path))
+                cap = f'<figcaption>{inline(vm.group(2), rel)}</figcaption>' if vm.group(2) else ''
+                out.append(f'<figure class="wide video"><video src="{rel + path}" autoplay muted loop playsinline controls></video>{cap}</figure>')
+            continue
         m = re.match(r'!\[([^\]]*)\]\((.+)\)$', st)
         if m:
             if para or items:

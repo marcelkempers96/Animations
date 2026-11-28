@@ -116,6 +116,12 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .logos a { background: #f4f6f8; border-radius: 6px; height: 78px; display: grid; place-items: center; padding: 10px 14px; transition: transform 0.15s, box-shadow 0.15s; }
 .logos a.dk, .logos span.dk { background: #0d1a26; }
 .logos a:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--accent); }
+
+/* photo bands: a wide strip of reef between long sections of text */
+.band { margin: 56px calc(50% - min(50vw, 640px)) 8px; height: clamp(180px, 26vw, 320px); overflow: hidden; border-radius: 6px; }
+.band img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
+figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
 </style>
 </head>
 <body>
@@ -153,7 +159,7 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 <h2>Since then</h2>
 <p>The lab was built in 2021 and is run day to day by IBF. It tests micro-fragmentation and the exposure of young corals to higher temperatures in a controlled setting. The Coral Lab project page sets out what it has produced since.</p>
 <p>Related: <a href="../projects/student-projects.html">Coral Lab, Lombok</a> · <a href="../projects/student-projects.html">Field programmes and open innovation</a> · <a href="../projects/ai-benthic-detection.html">Coral reef intelligence</a></p>
-<p><em>Adapted from a post by Maëlle Picout, 16 December 2021.</em></p><h2>Photos</h2><div class="gallery"><figure class="" style="--nat:1115px"><img src="../img/tade.png" alt="" loading="lazy"></figure><figure class="" style="--nat:500px"><img src="../img/picture122-p-500.png" alt="" loading="lazy"></figure></div><h3 class="strip-h">With</h3><div class="logos"><span><img src="../img/houd.png" alt="" loading="lazy"></span><span><img src="../img/sloos.png" alt="" loading="lazy"></span><span><img src="../img/ekm23lke2-p-500.png" alt="" loading="lazy"></span><span><img src="../img/s4s.png" alt="" loading="lazy"></span></div></div>
+<p><em>Adapted from a post by Maëlle Picout, 16 December 2021.</em></p><h2>Photos</h2><div class="gallery"><figure class="" style="--nat:1115px"><img src="../img/tade.png" alt="" loading="lazy"></figure><figure class="" style="--nat:500px"><img src="../img/picture122-p-500.png" alt="" loading="lazy"></figure></div><h3 class="strip-h">With</h3><div class="logos"><a href="https://houtwerf.nl/" target="_blank" rel="noopener" title="Houtwerf"><img src="../img/houd.png" alt="Houtwerf" loading="lazy"></a><a href="https://www.sloosict.nl/" target="_blank" rel="noopener" title="Sloos ICT"><img src="../img/sloos.png" alt="Sloos ICT" loading="lazy"></a><a href="https://www.souldivers.nl/" target="_blank" rel="noopener" title="Soul Divers (Rotterdam)"><img src="../img/ekm23lke2-p-500.png" alt="Soul Divers (Rotterdam)" loading="lazy"></a><a href="https://www.students4sustainability.nl/en/project/reef-support-120" target="_blank" rel="noopener" title="Students4Sustainability (S4S)"><img src="../img/s4s.png" alt="Students4Sustainability (S4S)" loading="lazy"></a></div></div>
   </div>
 </main>
 <footer class="foot"><div class="wrap">

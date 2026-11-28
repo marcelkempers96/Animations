@@ -12,6 +12,11 @@ Our mission is to connect our digital world with our oceans. Reef Support B.V. w
 
 We are based in Delft and registered in Amsterdam, with project work in Indonesia, Colombia and the Netherlands.
 
+![Yohan Runhaar, co-founder](uploads/60ba38575e7b7fcaf0438bc7_Yohan.jpeg)
+![Co-founder](uploads/60c297484e93c7eacca95e55_IMG_9519 (2)-p-1600.jpeg)
+
+![On stage, presenting Reef Support](uploads/Screenshot 2023-08-14 at 04.22.53.png)
+
 ## What we do
 
 Most coral and mangrove monitoring still depends on photos and notebooks reviewed by hand. We make that data faster to analyse and easier to report. Reef Support designs monitoring, integrates partner data, runs AI analysis and produces reporting, while partners hold the field presence and measurement assets.
@@ -20,6 +25,8 @@ Most coral and mangrove monitoring still depends on photos and notebooks reviewe
 - **Mangroves and blue carbon:** survival, growth and carbon monitoring for community restoration, with Indonesia Biru Foundation.
 - **Coastal water:** satellite, sensor and field data combined into indicators and reports; see [remote sensing](/projects/remote-sensing.html).
 - **Open innovation:** the Coral Lab in Lombok, six [open AI challenges](/projects/hackathons.html) since 2021 and [student research](/projects/student-projects.html).
+
+::band uploads/62d15134752de42174de4bab_nathalie-hurova-5HNojl5PKJg-unsplash.jpg
 
 ## ESA Copernicus Masters 2020
 
@@ -58,6 +65,13 @@ Indonesia Biru Foundation, Corales de Paz, Water Insight, RanMarine Technology a
 ![BlueInvest](uploads/blueinvest image.png)
 ![MED-HUBS](uploads/med-hubs.png)
 
+::logos
+![Cape RADD](uploads/625af2af1cc9e730a77419b3_cropped-logo1-1-p-500.png)
+![REEFolution Foundation](uploads/625ff3f9f771dc45705cce3a_cropped-cropped-REEFolution_Logo_Colour (1)-p-800.jpeg)
+![rrreefs](uploads/6315e4e6fbdc98722efbc8ca_rrreefs_CMYK_orange.png)
+![Autonomous Intelligence](uploads/646e52e632113d7ec396455d_gfd-removebg-preview.webp)
+![Lobster Robotics](uploads/68d0514eff26f2d47b72fab2_f4ad40_9e2a5f28609f4b67a90b622b2668827a~mv2-p-1080.png)
+
 ## Awards
 
 ::logos
@@ -92,6 +106,8 @@ Press, radio, television and talks since the Copernicus Masters prize. Some olde
 ![Eurisy](uploads/60b753e73c549174ea2cc22b_wrh2vQpW.jpg)
 ![Climate Cleanup](uploads/60b75389d018091547eaf15e_cc-logo-temp-bruin-transp-200px (1).png)
 ![Locatiepact](uploads/60b80403fb1379bb157e78a4_Logo.png)
+
+::band uploads/628cd1c7a6885ec8e4b7e544_subtle-cinematics-VHt_sWcj70I-unsplash.jpg
 
 ## Company details
 

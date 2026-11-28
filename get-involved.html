@@ -116,6 +116,12 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .logos a { background: #f4f6f8; border-radius: 6px; height: 78px; display: grid; place-items: center; padding: 10px 14px; transition: transform 0.15s, box-shadow 0.15s; }
 .logos a.dk, .logos span.dk { background: #0d1a26; }
 .logos a:hover { transform: translateY(-2px); box-shadow: 0 0 0 2px var(--accent); }
+
+/* photo bands: a wide strip of reef between long sections of text */
+.band { margin: 56px calc(50% - min(50vw, 640px)) 8px; height: clamp(180px, 26vw, 320px); overflow: hidden; border-radius: 6px; }
+.band img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
+figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
 </style>
 </head>
 <body>
@@ -145,10 +151,12 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 <ul><li>Coral reef image segmentation and change detection</li><li>3D photogrammetry workflows for restoration monitoring</li><li>Mangrove survival and growth estimation from field records</li><li>Combining satellite water quality products with in-situ data</li></ul>
 <p><strong>How to apply.</strong> <a href="contact.html">Write to us</a> with your programme, your university, the period you are available and the topic you would like to work on.</p>
 <div class="gallery"><figure class="" style="--nat:698px"><img src="img/whatsapp-image-2022-04-07-at-4-13-14-pm.jpg" alt="People on a boat with dive equipment, Lombok, 2022" loading="lazy"><figcaption>People on a boat with dive equipment, Lombok, 2022</figcaption></figure><figure class="" style="--nat:500px"><img src="img/1-p-500.jpg" alt="The students with the Indonesia Biru Foundation team behind an IBF banner, Lombok" loading="lazy"><figcaption>The students with the Indonesia Biru Foundation team behind an IBF banner, Lombok</figcaption></figure></div>
+<div class="band"><img src="img/joseph-northcutt-hisk8anb7v8-unsplash-p-2600.jpg" alt="" loading="lazy"></div>
 <h2>Partnering on proposals</h2>
 <p><strong>Who.</strong> Research consortia and restoration organisations building a funding proposal.</p>
 <p><strong>What.</strong> We join as the data and AI partner for monitoring design, data integration, AI analysis and reporting, with a defined work package, a plain division of roles between Reef Support and your field and data partners, and open outputs where the project allows: models, datasets and documented methods. The consortium lead, field partners and data providers hold their own roles, such as local leadership, sampling or satellite products.</p>
 <p><strong>How to apply.</strong> <a href="contact.html">Write to us</a> with the funding call and its deadline, the consortium partners, and the role you have in mind for us.</p>
+<div class="band"><img src="img/noaa-nzod1gxf5q4-unsplash.jpg" alt="" loading="lazy"></div>
 <h2>Hackathon and challenge partners</h2>
 <p><strong>Who.</strong> Challenge platforms, universities and ocean organisations that want to run an open AI challenge on a real coral reef problem.</p>
 <p><strong>What.</strong> We act as challenge owner: we bring the monitoring problem and a dataset, and build the results into usable models and methods. Six challenges since 2021 ran with FruitPunch AI, Sustainable Ocean Alliance, OceanHub Africa, Zindi and others, and fed into Coral AI. See <a href="projects/hackathons.html">Hackathons</a>.</p>

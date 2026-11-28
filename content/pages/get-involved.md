@@ -22,6 +22,8 @@ hero_alt: Students and the Reef Support team at the YES!Delft Students hackathon
 ![People on a boat with dive equipment, Lombok, 2022](uploads/625598dcf8997b45a50e57f7_WhatsApp Image 2022-04-07 at 4.13.14 PM.jpeg)
 ![The students with the Indonesia Biru Foundation team behind an IBF banner, Lombok](uploads/61a15fc7b2eb07dd5f360393_1-p-500.jpeg)
 
+::band uploads/62e4128f216b0555ecb9ebd6_joseph-northcutt-hisK8AnB7v8-unsplash-p-2600.jpg
+
 ## Partnering on proposals
 
 **Who.** Research consortia and restoration organisations building a funding proposal.
@@ -29,6 +31,8 @@ hero_alt: Students and the Reef Support team at the YES!Delft Students hackathon
 **What.** We join as the data and AI partner for monitoring design, data integration, AI analysis and reporting, with a defined work package, a plain division of roles between Reef Support and your field and data partners, and open outputs where the project allows: models, datasets and documented methods. The consortium lead, field partners and data providers hold their own roles, such as local leadership, sampling or satellite products.
 
 **How to apply.** [Write to us](/contact.html) with the funding call and its deadline, the consortium partners, and the role you have in mind for us.
+
+::band uploads/6179579b7194de2b4cab7ec4_noaa-NZOd1gxF5Q4-unsplash.jpg
 
 ## Hackathon and challenge partners
 

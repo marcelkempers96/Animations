@@ -18,12 +18,24 @@ The students designed and planned the lab, helped local builders put it up and e
 ![The timber frame of the lab under construction](uploads/61bbbc0e10e8809ba8c60bff_WhatsApp Image 2021-12-14 at 06.50.59.jpeg)
 ![Divers working on coral restoration frames on the sea floor](uploads/61bbbac4e287fffd83bcb6c5_tade.PNG)
 
+![Coral fragments growing on racks in the lab](uploads/62253fe49b85a7d46657bc16_WhatsApp Image 2022-03-07 at 00.11.05.jpeg)
+![The team at the Coral Lab](uploads/624e238f5674f746cf194e55_cacasc-p-800.png)
+![Students at the reef tanks](uploads/627501f17c4f8885e19474fa_0417_vividerm (1).jpeg)
+![A diver over the reef near the lab](uploads/62720c0549f60858f2c028a1_WhatsApp Image 2022-04-07 at 4.47.55 PM.jpeg)
+![The field team reading survey slates on the boat](uploads/normal_106ec6446c823af77cd42e03548acab276a79879.png)
+
 ## Two months at the Coral Lab
 
 In 2022 TU Delft graduate Amba Stapert spent two months at the Coral Lab. André Saputra, one of the founders of IBF, trained her in the lab's monitoring methods: reef surveys of fish, invertebrates and substrate, photomosaics of the reef, and habitat maps of the shore. She helped set up data collection and looked after the corals in the lab tanks.
 
 ![Amba Stapert beside the reef tanks in the lab](uploads/625598def4bd61678cbb5cab_WhatsApp Image 2022-04-07 at 4.13.15 PM (1)-p-500.jpeg)
 ![Divers beside a restoration structure on the reef](uploads/625598dd2744c71a03cf3d0f_WhatsApp Image 2022-04-07 at 4.13.14 PM (1).jpeg)
+
+::band uploads/625597c3a5b0a12cd1dab814_juanma-clemente-alloza-trJaEVfQKsg-unsplash.jpg
+![Lander and Verlinde at the Coral Lab](uploads/Screenshot 2023-08-14 at 04.23.14.png)
+![Femke Verlinde diving at the Coral Lab](uploads/Screenshot 2023-08-14 at 04.23.21.png)
+![A day out on the boat](uploads/Atoll-volunteer-project-in-the-Maldives-photo-6.jpeg)
+![Divers ready on the beach](uploads/MarineConservationMRCI8-601d14f2dacb9.jpeg)
 
 ## Theses and research
 
@@ -32,12 +44,17 @@ In 2022 TU Delft graduate Amba Stapert spent two months at the Coral Lab. André
 
 MSc and minor projects run with TU Delft and the University of Amsterdam. Current topic areas are listed under [open calls](/get-involved.html).
 
+![A student at work on reef data](uploads/649e2411dff1a5cd27f3e060_Screenshot 2023-05-27 at 02.30.37-p-800.png)
+
 ## A school visit
 
 On 1 June 2021 two of our team gave coral reef lessons to more than 250 pupils aged 3 to 9, in 11 classes, at the Lycée Français Vincent van Gogh in The Hague: why reefs matter, what bleaching is, and what children can do every day.
 
 ![A presenter in front of a classroom screen, with young pupils seated on the floor](uploads/60be3e693799f27fa8401539_WhatsApp Image 2021-06-07 at 09.37.57-p-500.jpeg)
 ![Pupils at their desks listening to two presenters beside a projected slide](uploads/60bf1a2fec750709e7391f20_Picture 2.jpg)
+
+![A young reef fan](uploads/Screenshot 2023-08-14 at 04.24.39.png)
+![Learning about reefs on a laptop](uploads/Screenshot 2023-07-11 at 14.47.07.png)
 
 ## Partners and sponsors
 

@@ -20,12 +20,16 @@ With Sustainable Ocean Alliance and The Nature Conservancy, we asked how AI coul
 ![Title slide of Project RECLAIM, Reef Ecosystems and Coastline Artificial Intelligence Monitoring, with the six team members](uploads/6414b32ba4cf4c9f078d9122_Screenshot 2023-03-17 at 19.26.26.png)
 ![Slide showing the model steps: image processing, k-means clustering and edge detection](uploads/6414b329ec407823ef805e88_Screenshot 2023-03-17 at 19.29.15.png)
 
+![The final presentations in Sausalito](uploads/6414b32c39e2ec7cb4d23a29_Screenshot 2023-03-17 at 19.35.55.png)
+
 ## Ocean Hackathon Cape Town and Zindi Coral Classification Challenge, November 2021
 
 At Ocean Innovation Africa in Cape Town, hosted by OceanHub Africa, Reef Support was one of three challenge owners at the 48-hour Ocean Hackathon. Zindi sponsored our challenge and beforehand ran the [Coral Classification Challenge](https://zindi.africa/competitions/coral-classification-challenge). Team Coral AI built a two-stage classification pipeline with EfficientNet and ViT and placed second.
 
 ![Two members of the team at the Reef Support stand, with screens behind them](uploads/619d570338b202959a8c311d_WhatsApp Image 2021-11-23 at 21.34.12 (2).jpeg)
 ![Five people standing in front of a large aquarium with a ray swimming past](uploads/619d57043df60b120381b484_IMG_20211107_170320-p-500.jpeg)
+
+![Team at work beside the aquarium in Cape Town](uploads/619e52eecb686c76dcafad09_Image from iOS-p-500.jpeg)
 
 ## AI for Coral Reefs with FruitPunch AI, October to December 2021
 
@@ -38,6 +42,8 @@ An open challenge for data scientists, developers and AI students to automate co
 An 18-hour virtual hackathon, run as a satellite activity of the Ocean Decade Laboratory "A Predicted Ocean", whose core event was hosted with IOC-UNESCO.
 
 ![Illustration of AI labels on a reef photo: coral colonies boxed and named, with measured lengths](uploads/610b1f964ce4a9f65eca8797_Illu 3_V2-p-1080.png)
+
+::band uploads/624e1fdff70386c4288d5061_tumblr_b8c70da40a70aa5453bbd6019f3e5b67_b4b6a50e_400.gif
 
 ## Student hackathon case, YES!Delft Students, April 2021
 
