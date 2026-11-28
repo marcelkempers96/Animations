@@ -122,6 +122,19 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
 figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10,22,34,0.55); }
+.cform label { display: grid; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform select, .cform textarea { font: 14px var(--mono); color: var(--ink); background: #050b12; border: 1px solid var(--faint); border-radius: 4px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.cform button { font: 600 14px var(--mono); color: #000; background: var(--accent); border: 0; border-radius: 4px; padding: 11px 22px; cursor: pointer; }
+.cform button:hover { background: #ffb85a; }
+.cform .fnote { font-size: 12px; color: var(--dim); margin: 0; }
+.cform .hp { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
+.lead-photo.small { max-width: 58%; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .lead-photo.small { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -148,7 +161,7 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
     <div class="prose"><h2>Who we are</h2>
 <p>This website is run by Reef Support B.V., registered with the Netherlands Chamber of Commerce (KvK) under number 82884064, Herengracht 551, 1017 BW Amsterdam, Netherlands. We are the controller for personal data sent to us through this website. You can reach us at <a href="mailto:hello@reef.support">hello@reef.support</a>.</p>
 <h2>What we collect</h2>
-<ul><li><strong>Emails you send us.</strong> The contact form on this site does not send anything itself: it opens your own email app with a message addressed to hello@reef.support. If you send that email, we receive your email address, your name if you give it, and whatever you write, such as your organisation, country, ecosystem and the reason for contact.</li><li><strong>Server logs.</strong> Our hosting provider records technical data such as IP address, browser type and the pages requested, to keep the site secure and working.</li><li><strong>Font requests.</strong> Fonts on this site are loaded from Google Fonts, so your browser sends a request, including your IP address, to Google when a page loads.</li></ul>
+<ul><li><strong>Messages you send us.</strong> The contact form on the Contact page sends your name, email address, organisation, topic and message to hello@reef.support through FormSubmit (formsubmit.co), a form-forwarding service that passes the message on by email. You can also write to us directly by email. We use what you send only to reply and to follow up on your request.</li><li><strong>Server logs.</strong> Our hosting provider records technical data such as IP address, browser type and the pages requested, to keep the site secure and working.</li><li><strong>Font requests.</strong> Fonts on this site are loaded from Google Fonts, so your browser sends a request, including your IP address, to Google when a page loads.</li></ul>
 <p>We do not use analytics, advertising trackers or cookies, we do not run a newsletter, and we do not build profiles of visitors.</p>
 <h2>Why we use it</h2>
 <ul><li>Emails are used only to reply to you and to follow up on your request. The legal basis is your consent, given by choosing to send us the message, and our legitimate interest in answering it.</li><li>Server logs are kept for security and to keep the site running. The legal basis is our legitimate interest in a safe, working website.</li><li>Fonts are loaded from Google Fonts so that the site displays as designed. The legal basis is our legitimate interest in a readable, consistent website.</li></ul>

@@ -122,6 +122,19 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
 figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10,22,34,0.55); }
+.cform label { display: grid; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform select, .cform textarea { font: 14px var(--mono); color: var(--ink); background: #050b12; border: 1px solid var(--faint); border-radius: 4px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.cform button { font: 600 14px var(--mono); color: #000; background: var(--accent); border: 0; border-radius: 4px; padding: 11px 22px; cursor: pointer; }
+.cform button:hover { background: #ffb85a; }
+.cform .fnote { font-size: 12px; color: var(--dim); margin: 0; }
+.cform .hp { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
+.lead-photo.small { max-width: 58%; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .lead-photo.small { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -158,10 +171,10 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
 <h2>Theses and research</h2>
 <ul><li><strong>Rugosity from 3D photogrammetry.</strong> Marc Baauw&#x27;s 2022 MSc thesis (GIMA programme) compared surface and linear rugosity on reef models. See <a href="../projects/3d-photogrammetry.html">3D photogrammetry</a>.</li><li><strong>Superpixels to the Rescue.</strong> Yohan Runhaar&#x27;s 2022 study, supported by the University of Amsterdam, compared coral segmentation methods. See <a href="../projects/ai-benthic-detection.html">AI benthic detection</a>.</li></ul>
 <p>MSc and minor projects run with TU Delft and the University of Amsterdam. Current topic areas are listed under <a href="../get-involved.html">open calls</a>.</p>
-<figure class="wide" style="--nat:800px"><img src="../img/screenshot-2023-05-27-at-02-30-37-p-800.png" alt="A student at work on reef data" loading="lazy"><figcaption>A student at work on reef data</figcaption></figure>
+<figure class="half" style="--nat:800px"><img src="../img/screenshot-2023-05-27-at-02-30-37-p-800.png" alt="A student at work on reef data" loading="lazy"><figcaption>A student at work on reef data</figcaption></figure>
 <h2>A school visit</h2>
 <p>On 1 June 2021 two of our team gave coral reef lessons to more than 250 pupils aged 3 to 9, in 11 classes, at the Lycée Français Vincent van Gogh in The Hague: why reefs matter, what bleaching is, and what children can do every day.</p>
-<div class="gallery"><figure class="" style="--nat:500px"><img src="../img/whatsapp-image-2021-06-07-at-09-37-57-p-500.jpg" alt="A presenter in front of a classroom screen, with young pupils seated on the floor" loading="lazy"><figcaption>A presenter in front of a classroom screen, with young pupils seated on the floor</figcaption></figure><figure class="" style="--nat:564px"><img src="../img/picture-2.jpg" alt="Pupils at their desks listening to two presenters beside a projected slide" loading="lazy"><figcaption>Pupils at their desks listening to two presenters beside a projected slide</figcaption></figure></div>
+<div class="gallery"><figure class="" style="--nat:500px"><img src="../img/whatsapp-image-2021-06-07-at-09-37-57-p-500.jpg" alt="A presenter in front of a classroom screen, with young pupils seated on the floor" loading="lazy"><figcaption>A presenter in front of a classroom screen, with young pupils seated on the floor</figcaption></figure><figure class="" style="--nat:596px"><img src="../img/picture-2.jpg" alt="Pupils at their desks listening to two presenters beside a projected slide" loading="lazy"><figcaption>Pupils at their desks listening to two presenters beside a projected slide</figcaption></figure></div>
 <div class="gallery"><figure class="" style="--nat:577px"><img src="../img/screenshot-2023-08-14-at-04-24-39.png" alt="A young reef fan" loading="lazy"><figcaption>A young reef fan</figcaption></figure><figure class="" style="--nat:491px"><img src="../img/screenshot-2023-07-11-at-14-47-07.png" alt="Learning about reefs on a laptop" loading="lazy"><figcaption>Learning about reefs on a laptop</figcaption></figure></div>
 <h2>Partners and sponsors</h2>
 <div class="logos"><a href="https://indonesia-biru.com/" target="_blank" rel="noopener" title="Indonesia Biru Foundation"><img src="../img/ibf-logo-2.png" alt="Indonesia Biru Foundation" loading="lazy"></a><a href="https://www.tudelft.nl/en/2021/valorisatie/ai-and-satellite-imagery-speed-up-coral-reef-protection" target="_blank" rel="noopener" title="TU Delft"><img src="../img/tudelft-p-800.png" alt="TU Delft" loading="lazy"></a><a href="https://www.tudelft.nl/tbm/dce" target="_blank" rel="noopener" title="Delft Centre for Entrepreneurship, TU Delft"><img src="../img/100472512-2102707079873551-7198351925236989952-n-p-800.jpg" alt="Delft Centre for Entrepreneurship, TU Delft" loading="lazy"></a><a href="https://impact.soalliance.org/" target="_blank" rel="noopener" title="Sustainable Ocean Alliance"><img src="../img/soa-logo-blue-transparent-horizontal-2020-1-1.png" alt="Sustainable Ocean Alliance" loading="lazy"></a><a href="https://houtwerf.nl/" target="_blank" rel="noopener" title="Houtwerf"><img src="../img/houd.png" alt="Houtwerf" loading="lazy"></a><a href="https://www.sloosict.nl/" target="_blank" rel="noopener" title="Sloos ICT"><img src="../img/sloos.png" alt="Sloos ICT" loading="lazy"></a><a href="https://www.souldivers.nl/" target="_blank" rel="noopener" title="Soul Divers (Rotterdam)"><img src="../img/ekm23lke2-p-500.png" alt="Soul Divers (Rotterdam)" loading="lazy"></a><a href="https://www.students4sustainability.nl/en/project/reef-support-120" target="_blank" rel="noopener" title="Students4Sustainability (S4S)"><img src="../img/s4s.png" alt="Students4Sustainability (S4S)" loading="lazy"></a></div>

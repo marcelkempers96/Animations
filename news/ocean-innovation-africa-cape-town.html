@@ -122,6 +122,19 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
 figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10,22,34,0.55); }
+.cform label { display: grid; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform select, .cform textarea { font: 14px var(--mono); color: var(--ink); background: #050b12; border: 1px solid var(--faint); border-radius: 4px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.cform button { font: 600 14px var(--mono); color: #000; background: var(--accent); border: 0; border-radius: 4px; padding: 11px 22px; cursor: pointer; }
+.cform button:hover { background: #ffb85a; }
+.cform .fnote { font-size: 12px; color: var(--dim); margin: 0; }
+.cform .hp { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
+.lead-photo.small { max-width: 58%; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .lead-photo.small { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -144,7 +157,7 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
     <p class="kicker">Event · Field programmes and open innovation · 2021-11-23</p>
     <h1>Ocean Innovation Africa 2021: challenge owner at the Cape Town Ocean Hackathon</h1>
     <p class="lead">At Ocean Innovation Africa in Cape Town, Reef Support set a 48-hour coral image challenge with OceanHub Africa and Zindi; our team placed second.</p>
-    <figure class="lead-photo" style="--nat:500px"><img src="../img/img-20211107-170320-p-500.jpg" alt="Ocean Innovation Africa 2021: challenge owner at the Cape Town Ocean Hackathon"></figure>
+    <figure class="lead-photo small" style="--nat:500px"><img src="../img/img-20211107-170320-p-500.jpg" alt="Ocean Innovation Africa 2021: challenge owner at the Cape Town Ocean Hackathon"></figure>
     <div class="prose"><p>From 5 to 7 November 2021, Reef Support took part in Ocean Innovation Africa in Cape Town, South Africa, as an exhibitor and challenge owner. The event, hosted by OceanHub Africa, brought together African initiatives and international entrepreneurs, investors, scientists and businesses working on the ocean. Co-founders Marcel Kempers and Yohan Runhaar ran our stand and the challenge. OceanHub Africa invited us and covered our flights.</p>
 <h2>The Ocean Hackathon</h2>
 <p>The Ocean Hackathon was created in 2015 by Campus mondial de la mer and is endorsed as an activity of the UN Decade of Ocean Science for Sustainable Development. In 2021 Cape Town became the first African city to host it. Over 48 hours without a break, developers, engineers and scientists build a prototype using ocean data.</p>

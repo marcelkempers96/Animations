@@ -122,6 +122,19 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
 figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10,22,34,0.55); }
+.cform label { display: grid; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform select, .cform textarea { font: 14px var(--mono); color: var(--ink); background: #050b12; border: 1px solid var(--faint); border-radius: 4px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.cform button { font: 600 14px var(--mono); color: #000; background: var(--accent); border: 0; border-radius: 4px; padding: 11px 22px; cursor: pointer; }
+.cform button:hover { background: #ffb85a; }
+.cform .fnote { font-size: 12px; color: var(--dim); margin: 0; }
+.cform .hp { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
+.lead-photo.small { max-width: 58%; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .lead-photo.small { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -159,7 +172,7 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
 <p>Marc Baauw&#x27;s 2022 MSc thesis, written with Reef Support in the GIMA programme run jointly by TU Delft, Wageningen University, Utrecht University and the University of Twente, built a structure-from-motion workflow in Agisoft Metashape. The image data came from REEFolution Foundation, from sites in Kenya and Curaçao. He was supervised by Ned Dwyer for Reef Support and Harm Bartholomeus of Wageningen University and Research.</p>
 <p>The basic steps could be scripted, but quality steps still needed a person, so he recommended a semi-automated workflow. Surface and linear rugosity were strongly correlated (Pearson&#x27;s r = 0.803) but gave different averages and spread, so they cannot be used interchangeably.</p>
 <div class="gallery"><figure class="" style="--nat:1600px"><img src="../img/screenshot-2023-05-19-at-17-52-50.png" alt="Thesis figure: location and orientation of each image in the model of the Curaçao data" loading="lazy"><figcaption>Thesis figure: location and orientation of each image in the model of the Curaçao data</figcaption></figure><figure class="" style="--nat:500px"><img src="../img/screenshot-2023-05-19-at-17-52-07-p-500.png" alt="Thesis figure: dense point cloud of the reef patch" loading="lazy"><figcaption>Thesis figure: dense point cloud of the reef patch</figcaption></figure><figure class="" style="--nat:500px"><img src="../img/screenshot-2023-05-19-at-17-51-46-p-500.png" alt="Thesis figure: digital elevation model, shaded relief" loading="lazy"><figcaption>Thesis figure: digital elevation model, shaded relief</figcaption></figure><figure class="" style="--nat:1600px"><img src="../img/screenshot-2023-05-19-at-17-48-39.png" alt="Thesis figure: elevation model with the centre point, a 2 by 2 metre buffer and the 5 by 5 cell grid" loading="lazy"><figcaption>Thesis figure: elevation model with the centre point, a 2 by 2 metre buffer and the 5 by 5 cell grid</figcaption></figure></div>
-<div class="band"><img src="../img/img-0146.jpg" alt="" loading="lazy"></div>
+<figure class="half" style="--nat:736px"><img src="../img/img-0146.jpg" alt="A diver recording a survey along a tape measure" loading="lazy"><figcaption>A diver recording a survey along a tape measure</figcaption></figure>
 <div class="gallery"><figure class="" style="--nat:800px"><img src="../img/screenshot-2023-05-19-at-18-15-22-p-800.png" alt="A reef patch reconstructed in 3D" loading="lazy"><figcaption>A reef patch reconstructed in 3D</figcaption></figure><figure class="" style="--nat:500px"><img src="../img/screenshot-2023-05-22-at-17-50-25-p-500.png" alt="Close-up of a reconstructed reef surface" loading="lazy"><figcaption>Close-up of a reconstructed reef surface</figcaption></figure><figure class="" style="--nat:1280px"><img src="../img/0-eieh2osjbngdg6py.jpg" alt="A diver working on a restoration frame" loading="lazy"><figcaption>A diver working on a restoration frame</figcaption></figure></div>
 <h2>Earlier reef models</h2>
 <p>Rendered 3D models of reef patches like these appeared on the photogrammetry page of our previous site. A 3D model can serve as a baseline that later surveys of the same site are compared with.</p>

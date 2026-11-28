@@ -42,7 +42,7 @@ The basic steps could be scripted, but quality steps still needed a person, so h
 ![Thesis figure: digital elevation model, shaded relief](uploads/64674775961d6e6f972fdc96_Screenshot 2023-05-19 at 17.51.46-p-500.png)
 ![Thesis figure: elevation model with the centre point, a 2 by 2 metre buffer and the 5 by 5 cell grid](uploads/6467460022dd1cc63b40f2be_Screenshot 2023-05-19 at 17.48.39.png)
 
-::band uploads/60ce83b28faaef1761290393_img_0146.jpg
+![A diver recording a survey along a tape measure](uploads/60ce83b28faaef1761290393_img_0146.jpg#half)
 ![A reef patch reconstructed in 3D](uploads/64674c56961d6e6f9735055a_Screenshot 2023-05-19 at 18.15.22-p-800.png)
 ![Close-up of a reconstructed reef surface](uploads/646b3aefdd4dd3aa34016029_Screenshot 2023-05-22 at 17.50.25-p-500.png)
 ![A diver working on a restoration frame](uploads/0_eiEh2OSjBNgDg6PY.jpeg)

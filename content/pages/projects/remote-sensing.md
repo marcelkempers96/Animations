@@ -16,9 +16,8 @@ Reef Support began with earth observation. In December 2020, months after it was
 
 Coastal authorities report ecosystem condition under the EU Nature Restoration Regulation and the Water Framework Directive. We bring satellite products from specialist providers, sensor and vessel data and field observations into one dataset, harmonised by site and reporting period, with outliers and gaps flagged before analysis.
 
-![Web map with layers for mangrove, seagrass and saltmarsh extent over a coastline](uploads/68d04fc2237d045d17628a6e_WhatsApp Image 2025-09-16 at 20.00.18-p-500.jpeg)
+![Web map with layers for mangrove, seagrass and saltmarsh extent over a coastline](uploads/68d04fc2237d045d17628a6e_WhatsApp Image 2025-09-16 at 20.00.18-p-500.jpeg#half)
 
-![How deep is the ocean: an infographic from the sunlit zone to the trenches](uploads/661779c39df82af9448d3fea_Infografía_How deep is the Ocean.png)
 
 ## Algae Tracker
 

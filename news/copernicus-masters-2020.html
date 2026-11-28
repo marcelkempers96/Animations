@@ -122,6 +122,19 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
 figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10,22,34,0.55); }
+.cform label { display: grid; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform select, .cform textarea { font: 14px var(--mono); color: var(--ink); background: #050b12; border: 1px solid var(--faint); border-radius: 4px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.cform button { font: 600 14px var(--mono); color: #000; background: var(--accent); border: 0; border-radius: 4px; padding: 11px 22px; cursor: pointer; }
+.cform button:hover { background: #ffb85a; }
+.cform .fnote { font-size: 12px; color: var(--dim); margin: 0; }
+.cform .hp { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
+.lead-photo.small { max-width: 58%; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .lead-photo.small { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -144,7 +157,7 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
     <p class="kicker">News · Coastal water and earth observation · 2020</p>
     <h1>Reef Support wins the Copernicus Masters 2020 Overall Prize</h1>
     <p class="lead">In December 2020, months after it was founded in Delft, Reef Support won the Copernicus Prize The Netherlands and the Copernicus Masters Overall Prize.</p>
-    <figure class="lead-photo" style="--nat:500px"><img src="../img/copernicus-winner-netherlands-p-500.png" alt="Reef Support wins the Copernicus Masters 2020 Overall Prize"></figure>
+    <figure class="lead-photo small" style="--nat:500px"><img src="../img/copernicus-winner-netherlands-p-500.png" alt="Reef Support wins the Copernicus Masters 2020 Overall Prize"></figure>
     <div class="prose"><p>In December 2020 Reef Support won two prizes in the Copernicus Masters, the European Space Agency-backed earth observation competition, then in its tenth edition. The company had been founded in Delft by two TU Delft graduates earlier that year.</p>
 <h2>Two prizes in two days</h2>
 <p>Reef Support first won the Copernicus Prize The Netherlands 2020. A day later it was named overall winner of the Copernicus Masters 2020 and received a Space Award at the EU Space Week. The Space Business Innovation Centre in Noordwijk published articles on both results.</p>

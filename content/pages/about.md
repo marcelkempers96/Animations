@@ -13,9 +13,8 @@ Our mission is to connect our digital world with our oceans. Reef Support B.V. w
 We are based in Delft and registered in Amsterdam, with project work in Indonesia, Colombia and the Netherlands.
 
 ![Yohan Runhaar, co-founder](uploads/60ba38575e7b7fcaf0438bc7_Yohan.jpeg)
-![Co-founder](uploads/60c297484e93c7eacca95e55_IMG_9519 (2)-p-1600.jpeg)
+![Marcel Kempers, co-founder and project manager](uploads/60c297484e93c7eacca95e55_IMG_9519 (2)-p-1600.jpeg)
 
-![On stage, presenting Reef Support](uploads/Screenshot 2023-08-14 at 04.22.53.png)
 
 ## What we do
 

@@ -122,6 +122,19 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
 figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10,22,34,0.55); }
+.cform label { display: grid; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform select, .cform textarea { font: 14px var(--mono); color: var(--ink); background: #050b12; border: 1px solid var(--faint); border-radius: 4px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.cform button { font: 600 14px var(--mono); color: #000; background: var(--accent); border: 0; border-radius: 4px; padding: 11px 22px; cursor: pointer; }
+.cform button:hover { background: #ffb85a; }
+.cform .fnote { font-size: 12px; color: var(--dim); margin: 0; }
+.cform .hp { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
+.lead-photo.small { max-width: 58%; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .lead-photo.small { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -148,8 +161,7 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
     <div class="prose"><h2>Who we are</h2>
 <p>Our mission is to connect our digital world with our oceans. Reef Support B.V. was founded in Delft in 2020 by two TU Delft graduates and won the ESA Copernicus Masters Overall Prize the same year. From 2021 to 2023 it was incubated at ESA BIC Noordwijk. A Director of Marine Science reviews the science behind every indicator we propose.</p>
 <p>We are based in Delft and registered in Amsterdam, with project work in Indonesia, Colombia and the Netherlands.</p>
-<div class="gallery"><figure class="" style="--nat:1066px"><img src="img/yohan.jpg" alt="Yohan Runhaar, co-founder" loading="lazy"><figcaption>Yohan Runhaar, co-founder</figcaption></figure><figure class="" style="--nat:1600px"><img src="img/img-9519-2-p-1600.jpg" alt="Co-founder" loading="lazy"><figcaption>Co-founder</figcaption></figure></div>
-<figure class="wide" style="--nat:229px"><img src="img/screenshot-2023-08-14-at-04-22-53.png" alt="On stage, presenting Reef Support" loading="lazy"><figcaption>On stage, presenting Reef Support</figcaption></figure>
+<div class="gallery"><figure class="" style="--nat:1066px"><img src="img/yohan.jpg" alt="Yohan Runhaar, co-founder" loading="lazy"><figcaption>Yohan Runhaar, co-founder</figcaption></figure><figure class="" style="--nat:1600px"><img src="img/img-9519-2-p-1600.jpg" alt="Marcel Kempers, co-founder and project manager" loading="lazy"><figcaption>Marcel Kempers, co-founder and project manager</figcaption></figure></div>
 <h2>What we do</h2>
 <p>Most coral and mangrove monitoring still depends on photos and notebooks reviewed by hand. We make that data faster to analyse and easier to report. Reef Support designs monitoring, integrates partner data, runs AI analysis and produces reporting, while partners hold the field presence and measurement assets.</p>
 <ul><li><strong>Coral reefs:</strong> open AI models such as <a href="projects/ai-benthic-detection.html">Coral AI</a> and <a href="projects/3d-photogrammetry.html">3D photogrammetry</a> for reef surveys and restoration.</li><li><strong>Mangroves and blue carbon:</strong> survival, growth and carbon monitoring for community restoration, with Indonesia Biru Foundation.</li><li><strong>Coastal water:</strong> satellite, sensor and field data combined into indicators and reports; see <a href="projects/remote-sensing.html">remote sensing</a>.</li><li><strong>Open innovation:</strong> the Coral Lab in Lombok, six <a href="projects/hackathons.html">open AI challenges</a> since 2021 and <a href="projects/student-projects.html">student research</a>.</li></ul>

@@ -122,6 +122,19 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
 figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10,22,34,0.55); }
+.cform label { display: grid; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform select, .cform textarea { font: 14px var(--mono); color: var(--ink); background: #050b12; border: 1px solid var(--faint); border-radius: 4px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.cform button { font: 600 14px var(--mono); color: #000; background: var(--accent); border: 0; border-radius: 4px; padding: 11px 22px; cursor: pointer; }
+.cform button:hover { background: #ffb85a; }
+.cform .fnote { font-size: 12px; color: var(--dim); margin: 0; }
+.cform .hp { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
+.lead-photo.small { max-width: 58%; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .lead-photo.small { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -144,7 +157,7 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
     <p class="kicker">Field note · Field programmes and open innovation · 2021-11-26</p>
     <h1>Coral Lab, Lombok, part 1: four TU Delft students arrive</h1>
     <p class="lead">In late 2021 four TU Delft students travelled to Lombok to design and help build a land-based coral lab with Indonesia Biru Foundation.</p>
-    <figure class="lead-photo" style="--nat:500px"><img src="../img/1-p-500.jpg" alt="Coral Lab, Lombok, part 1: four TU Delft students arrive"></figure>
+    <figure class="lead-photo small" style="--nat:500px"><img src="../img/1-p-500.jpg" alt="Coral Lab, Lombok, part 1: four TU Delft students arrive"></figure>
     <div class="prose"><p>This is the first of two field notes from 2021 on how the Coral Lab in Lombok began. The lab now runs day to day under Indonesia Biru Foundation (IBF).</p>
 <h2>The project</h2>
 <p>Alexandru Bobe, Joppe Roorda, Tadé Whenu and Xavier Hubbelmeijer were students in the Delft Centre for Entrepreneurship minor at TU Delft&#x27;s Faculty of Technology, Policy and Management. Mentored by Fatima Delgado Medina of TU Delft, they joined Reef Support and IBF to set up a land-based coral lab on Lombok, Indonesia.</p>
@@ -159,7 +172,7 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
 <h2>The first weeks</h2>
 <p>After a few days in a quarantine hotel on arrival in Indonesia, the students met the IBF team. One of them was held up in Jakarta by travel restrictions and took several more days to reach the island.</p>
 <p>The first days included a beach clean-up, lectures on seagrass and coral reef ecosystems, and team-building with IBF. The students then finalised the budget, drew up sketches of the lab and met the local builders. The first design had four tanks.</p>
-<figure class="wide" style="--nat:800px"><img src="../img/2-p-800.jpg" alt="" loading="lazy"></figure>
+<figure class="half" style="--nat:800px"><img src="../img/2-p-800.jpg" alt="" loading="lazy"></figure>
 <h2>Funding the tanks</h2>
 <p>The partners had the skills to grow corals but not yet the equipment. The students started a crowdfunding campaign for €5,000: €4,800 for four reef tanks at €1,200 each, and €200 for shipping and installation. The tanks let young corals grow under controlled conditions before they are planted back on the reef.</p>
 <p>Next came building the lab and the students&#x27; diving certificates, so they could join IBF&#x27;s restoration dives. Part 2 picks up from there.</p>

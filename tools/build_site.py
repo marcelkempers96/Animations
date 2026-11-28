@@ -124,7 +124,8 @@ def web(f):
     base = re.sub(r'^[0-9a-f]{24}_', '', os.path.splitext(f)[0])
     slug = re.sub(r'[^a-z0-9]+', '-', base.lower()).strip('-')[:60] or 'image'
     n, name = 1, slug
-    while name in USED.values() and True:
+    taken = {os.path.splitext(v)[0][4:] for v in USED.values()}     # 'img/x.jpg' -> 'x'
+    while name in taken:                                          # two uploads may share a name ('Picture 1.jpg')
         n += 1; name = f'{slug}-{n}'
     im = Image.open(os.path.join(UP, f))
     anim = getattr(im, 'is_animated', False)
@@ -211,7 +212,9 @@ def light(f):
 
 def gallery(items, rel):
     if not items: return ''
-    if len(items) == 1: return figure(items[0][0], items[0][1], rel, 'wide')
+    if len(items) == 1:
+        w = Image.open(os.path.join(OUTS[0], web(items[0][0]))).size[0]
+        return figure(items[0][0], items[0][1], rel, 'wide' if w >= 900 else 'half')
     return '<div class="gallery">' + ''.join(figure(f, c, rel) for f, c in items) + '</div>'
 
 def render(md, rel, pool=None):
@@ -229,6 +232,8 @@ def render(md, rel, pool=None):
         l = line.rstrip(); st = l.strip()
         if st == '::logos':
             flush(); logo_mode[0] = True; continue
+        if st == '::form':
+            flush(); out.append(FORM); continue
         bm = re.match(r'::band\s+uploads/(.+)$', st)              # a wide photo strip between sections
         if bm:
             flush(); f = find(bm.group(1))
@@ -279,6 +284,20 @@ def front(path):
     m = re.match(r'---\n(.*?)\n---\n(.*)', s, re.S)
     return (yaml.safe_load(m.group(1)) or {}, m.group(2)) if m else ({}, s)
 
+# the contact form: sent by FormSubmit to hello@reef.support, with a plain email fallback
+FORM = """<form class="cform" method="post" action="https://formsubmit.co/hello@reef.support">
+<input type="hidden" name="_subject" value="Message from the Reef Support website">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Name<input name="name" autocomplete="name" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Organisation<input name="organisation" autocomplete="organization"></label>
+<label>About<select name="topic"><option>Monitoring for my sites</option><option>Partnering on a proposal</option><option>Coral AI</option><option>Internship or thesis</option><option>Hackathon or challenge</option><option>Press or media</option><option>Something else</option></select></label>
+<label class="wide">Message<textarea name="message" rows="6" required placeholder="Where you work, the ecosystem, what you need to measure, and your timeline"></textarea></label>
+<p class="wide fnote">Your message goes to hello@reef.support and is used only to reply to you; see our <a href="privacy.html">privacy policy</a>.</p>
+<div class="wide"><button type="submit">Send message</button></div>
+</form>"""
+
 # ---------------------------------------------------------------- page shell
 CSS = open(os.path.join(ROOT, 'tools', 'site.css'), encoding='utf-8').read()
 
@@ -297,7 +316,7 @@ def page(rel, here, title, kicker, lead, hero, body):
     hero_html = ''
     if hero and hero[0]:
         w = Image.open(os.path.join(OUTS[0], web(hero[0]))).size[0]
-        hero_html = f'<figure class="lead-photo" style="--nat:{w}px"><img src="{rel + web(hero[0])}" alt="{html.escape(hero[1] or "")}"></figure>'
+        hero_html = f'<figure class="lead-photo{" small" if w < 900 else ""}" style="--nat:{w}px"><img src="{rel + web(hero[0])}" alt="{html.escape(hero[1] or "")}"></figure>'
     return f'''<!doctype html>
 <html lang="en">
 <head>

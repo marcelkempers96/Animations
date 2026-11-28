@@ -122,6 +122,19 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
 figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10,22,34,0.55); }
+.cform label { display: grid; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform select, .cform textarea { font: 14px var(--mono); color: var(--ink); background: #050b12; border: 1px solid var(--faint); border-radius: 4px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.cform button { font: 600 14px var(--mono); color: #000; background: var(--accent); border: 0; border-radius: 4px; padding: 11px 22px; cursor: pointer; }
+.cform button:hover { background: #ffb85a; }
+.cform .fnote { font-size: 12px; color: var(--dim); margin: 0; }
+.cform .hp { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
+.lead-photo.small { max-width: 58%; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .lead-photo.small { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -144,14 +157,14 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
     <p class="kicker">Event · Field programmes and open innovation · 2021</p>
     <h1>A student hackathon case with YES!Delft Students</h1>
     <p class="lead">In April 2021, 13 student teams at the YES!Delft Students hackathon had three hours to answer a Reef Support case on engaging early users.</p>
-    <figure class="lead-photo" style="--nat:640px"><img src="../img/picture-1.jpg" alt="A student hackathon case with YES!Delft Students"></figure>
+    <figure class="lead-photo small" style="--nat:640px"><img src="../img/picture-1-2.jpg" alt="A student hackathon case with YES!Delft Students"></figure>
     <div class="prose"><p>This is a dated note from April 2021, the first of the six open challenges listed on our hackathons page. The case reflected the company&#x27;s plans at the time, which were built around divers sending in their own reef photos. Our work has changed since then; current work is described on the Work and Research pages.</p>
 <h2>The event</h2>
 <p>YES!Delft Students was set up in 2009 to help students develop into entrepreneurs, and reaches more than 8,000 students a year through events such as its hackathon. In 2021 Reef Support provided a case, and 13 student teams worked on it.</p>
 <p>Co-founder Marcel Kempers presented the case. The teams then had three hours to prepare a presentation with their answer to two questions:</p>
 <ul><li>How could Reef Support engage individual divers, reef enthusiasts, marine conservationists and scientists as early users of its software, so that they send data and regular feedback?</li><li>What marketing ideas could support a planned crowdfunding campaign aimed at the same group and the wider public?</li></ul>
 <p>We were struck by how seriously the students took the task. The presentations were clear and offered practical answers.</p>
-<figure class="wide" style="--nat:564px"><img src="../img/picture-2.jpg" alt="" loading="lazy"></figure>
+<figure class="half" style="--nat:564px"><img src="../img/picture-2-2.jpg" alt="" loading="lazy"></figure>
 <h2>The winning ideas</h2>
 <p><strong>First place, Team 5.</strong> A crowdfunding campaign with an underwater phone case made from recycled PET plastic as its main reward, together with an app that collects photos. The app would show a world map with pins for each photo submitted, and give users points based on how rare the marine life they photographed was, to exchange for local discounts and merchandise.</p>
 <p><strong>Second place, Team 3</strong> (Sina Sen, Efe Sozen and Tarik Ziyar Uzel). A leaderboard of contributors, with rewards such as badges, payment or invitations to conferences, plus free event entry and photography tours of reefs led by volunteer divers. The team also suggested selling NFTs and sharing the revenue with contributors.</p>

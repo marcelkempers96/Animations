@@ -29,13 +29,13 @@ At Ocean Innovation Africa in Cape Town, hosted by OceanHub Africa, Reef Support
 ![Two members of the team at the Reef Support stand, with screens behind them](uploads/619d570338b202959a8c311d_WhatsApp Image 2021-11-23 at 21.34.12 (2).jpeg)
 ![Five people standing in front of a large aquarium with a ray swimming past](uploads/619d57043df60b120381b484_IMG_20211107_170320-p-500.jpeg)
 
-![Team at work beside the aquarium in Cape Town](uploads/619e52eecb686c76dcafad09_Image from iOS-p-500.jpeg)
+![Team at work beside the aquarium in Cape Town](uploads/619e52eecb686c76dcafad09_Image from iOS-p-500.jpeg#half)
 
 ## AI for Coral Reefs with FruitPunch AI, October to December 2021
 
 An open challenge for data scientists, developers and AI students to automate colour correction and segmentation of reef survey photos. A four-hour dive could mean five days of analysis.
 
-![Announcement of the AI for Coral Reefs challenge info session, with speakers Marcel Kempers and Crystle Wee](uploads/614b64126180ec79cfeaa824_1631541529161-p-500.jpeg)
+![Announcement of the AI for Coral Reefs challenge info session, with speakers Marcel Kempers and Crystle Wee](uploads/614b64126180ec79cfeaa824_1631541529161-p-500.jpeg#half)
 
 ## AI for Coral Reefs hackathon, A Predicted Ocean, September 2021
 
@@ -43,7 +43,7 @@ An 18-hour virtual hackathon, run as a satellite activity of the Ocean Decade La
 
 ![Illustration of AI labels on a reef photo: coral colonies boxed and named, with measured lengths](uploads/610b1f964ce4a9f65eca8797_Illu 3_V2-p-1080.png)
 
-::band uploads/624e1fdff70386c4288d5061_tumblr_b8c70da40a70aa5453bbd6019f3e5b67_b4b6a50e_400.gif
+::band uploads/628cd38d9ae4432c234fef09_teddie-humaam-_wS3cYWHLZg-unsplash.jpg
 
 ## Student hackathon case, YES!Delft Students, April 2021
 

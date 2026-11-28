@@ -122,6 +122,19 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
 figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10,22,34,0.55); }
+.cform label { display: grid; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform select, .cform textarea { font: 14px var(--mono); color: var(--ink); background: #050b12; border: 1px solid var(--faint); border-radius: 4px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.cform button { font: 600 14px var(--mono); color: #000; background: var(--accent); border: 0; border-radius: 4px; padding: 11px 22px; cursor: pointer; }
+.cform button:hover { background: #ffb85a; }
+.cform .fnote { font-size: 12px; color: var(--dim); margin: 0; }
+.cform .hp { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
+.lead-photo.small { max-width: 58%; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .lead-photo.small { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -150,8 +163,7 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
 <div class="band"><img src="../img/philip-myrtorp-6pemllyol3i-unsplash.jpg" alt="" loading="lazy"></div>
 <h2>How we work with satellite data now</h2>
 <p>Coastal authorities report ecosystem condition under the EU Nature Restoration Regulation and the Water Framework Directive. We bring satellite products from specialist providers, sensor and vessel data and field observations into one dataset, harmonised by site and reporting period, with outliers and gaps flagged before analysis.</p>
-<figure class="wide" style="--nat:500px"><img src="../img/whatsapp-image-2025-09-16-at-20-00-18-p-500.jpg" alt="Web map with layers for mangrove, seagrass and saltmarsh extent over a coastline" loading="lazy"><figcaption>Web map with layers for mangrove, seagrass and saltmarsh extent over a coastline</figcaption></figure>
-<figure class="wide" style="--nat:1280px"><img src="../img/infografi-a-how-deep-is-the-ocean.png" alt="How deep is the ocean: an infographic from the sunlit zone to the trenches" loading="lazy"><figcaption>How deep is the ocean: an infographic from the sunlit zone to the trenches</figcaption></figure>
+<figure class="half" style="--nat:500px"><img src="../img/whatsapp-image-2025-09-16-at-20-00-18-p-500.jpg" alt="Web map with layers for mangrove, seagrass and saltmarsh extent over a coastline" loading="lazy"><figcaption>Web map with layers for mangrove, seagrass and saltmarsh extent over a coastline</figcaption></figure>
 <h2>Algae Tracker</h2>
 <p><em>Europe, 2022 to now, ongoing R&amp;D.</em> Harmful algal blooms spread quickly in rivers, harbours and coastal water, and point sampling misses where and when they start. Algae Tracker tested detection of cyanobacteria (through phycocyanin), turbidity, surface temperature and salinity from enhanced Copernicus Sentinel-2 and Sentinel-3 imagery, focused on European waters. RanMarine&#x27;s WasteShark collections offered a way to compare detections with biomass actually removed from the water.</p>
 <figure class="half" style="--nat:500px"><img src="../img/testing-algae-netherlands-in-situ-p-500.png" alt="Test grid comparing an original image with vegetation indices and a proposed method for detecting floating algae, Netherlands" loading="lazy"><figcaption>Test grid comparing an original image with vegetation indices and a proposed method for detecting floating algae, Netherlands</figcaption></figure>

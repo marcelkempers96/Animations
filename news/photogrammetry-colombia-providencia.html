@@ -122,6 +122,19 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
 figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10,22,34,0.55); }
+.cform label { display: grid; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform select, .cform textarea { font: 14px var(--mono); color: var(--ink); background: #050b12; border: 1px solid var(--faint); border-radius: 4px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.cform button { font: 600 14px var(--mono); color: #000; background: var(--accent); border: 0; border-radius: 4px; padding: 11px 22px; cursor: pointer; }
+.cform button:hover { background: #ffb85a; }
+.cform .fnote { font-size: 12px; color: var(--dim); margin: 0; }
+.cform .hp { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
+.lead-photo.small { max-width: 58%; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .lead-photo.small { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -147,7 +160,7 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
     <figure class="lead-photo" style="--nat:1600px"><img src="../img/copy-of-photomosaics.png" alt="3D photogrammetry for coral restoration on Providencia Island"></figure>
     <div class="prose"><p>Measuring the health of a coral reef is still slow, manual work. In Colombia, a single assessment has typically needed a team of five or six divers making one-hour inspections two or three times a day, over several days. Few restoration organisations can afford to repeat that every year.</p>
 <p>Reef Support ran an open call to bring 3D photogrammetry into reef restoration monitoring in Colombia, funded by WWF Netherlands&#x27; INNO-fonds. Ángela Alegría, a Colombian biological engineer and researcher working with Corales de Paz, won the call. Her work took place on Providencia Island, in the Colombian Caribbean.</p>
-<figure class="wide" style="--nat:500px"><img src="../img/screenshot-2023-11-16-at-10-27-29-p-500.png" alt="" loading="lazy"></figure>
+<figure class="half" style="--nat:500px"><img src="../img/screenshot-2023-11-16-at-10-27-29-p-500.png" alt="" loading="lazy"></figure>
 <h2>The rig</h2>
 <p>The rig is simple by design: a tube carrying two cameras, which a diver moves over the reef in straight lines. Each dive produces about 1,500 photos. These are processed in photogrammetry software into 3D models and photomosaics of the surveyed patch.</p>
 <p>The call itself set a longer-term direction. It described the aim of an affordable, easy-to-build surface vehicle that could collect the same images near the coast and on restoration sites without divers in the water. This project used a diver-held rig instead, and focused on getting images good enough for 3D reconstruction.</p>

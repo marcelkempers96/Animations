@@ -12,7 +12,7 @@ This website is run by Reef Support B.V., registered with the Netherlands Chambe
 
 ## What we collect
 
-- **Emails you send us.** The contact form on this site does not send anything itself: it opens your own email app with a message addressed to hello@reef.support. If you send that email, we receive your email address, your name if you give it, and whatever you write, such as your organisation, country, ecosystem and the reason for contact.
+- **Messages you send us.** The contact form on the Contact page sends your name, email address, organisation, topic and message to hello@reef.support through FormSubmit (formsubmit.co), a form-forwarding service that passes the message on by email. You can also write to us directly by email. We use what you send only to reply and to follow up on your request.
 - **Server logs.** Our hosting provider records technical data such as IP address, browser type and the pages requested, to keep the site secure and working.
 - **Font requests.** Fonts on this site are loaded from Google Fonts, so your browser sends a request, including your IP address, to Google when a page loads.
 

@@ -122,6 +122,19 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
 figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10,22,34,0.55); }
+.cform label { display: grid; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform select, .cform textarea { font: 14px var(--mono); color: var(--ink); background: #050b12; border: 1px solid var(--faint); border-radius: 4px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.cform button { font: 600 14px var(--mono); color: #000; background: var(--accent); border: 0; border-radius: 4px; padding: 11px 22px; cursor: pointer; }
+.cform button:hover { background: #ffb85a; }
+.cform .fnote { font-size: 12px; color: var(--dim); margin: 0; }
+.cform .hp { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
+.lead-photo.small { max-width: 58%; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .lead-photo.small { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -144,7 +157,7 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
     <p class="kicker">Research · Coral reef intelligence · 2023-05-19</p>
     <h1>MSc thesis: comparing two ways to measure reef rugosity from 3D photogrammetry</h1>
     <p class="lead">Marc Baauw&#x27;s 2022 MSc thesis built a structure-from-motion workflow for reef models and found surface and linear rugosity cannot be used interchangeably.</p>
-    <figure class="lead-photo" style="--nat:500px"><img src="../img/screenshot-2023-05-19-at-17-51-46-p-500.png" alt="MSc thesis: comparing two ways to measure reef rugosity from 3D photogrammetry"></figure>
+    <figure class="lead-photo small" style="--nat:500px"><img src="../img/screenshot-2023-05-19-at-17-51-46-p-500.png" alt="MSc thesis: comparing two ways to measure reef rugosity from 3D photogrammetry"></figure>
     <div class="prose"><p>Rugosity describes how uneven a reef surface is compared with a flat surface of the same size. It is a common measure of reef structure, and a useful way to follow how restored sites develop. There is more than one way to calculate it from a 3D model, and the results do not always agree.</p>
 <p>Marc Baauw looked at this question for his MSc thesis in 2022, written with Reef Support. He studied in the GIMA MSc programme, run jointly by TU Delft, Wageningen University, Utrecht University and the University of Twente. He was supervised by Ned Dwyer for Reef Support and Harm Bartholomeus of Wageningen University and Research. The image data came from REEFolution Foundation, from sites in Kenya and Curaçao (Van Zeil, 2021).</p>
 <p>The thesis is listed on the publications page as <em>3D photogrammetry for coral reef monitoring: comparing rugosity calculation approaches</em> (Marc Baauw, 2022).</p>

@@ -122,6 +122,19 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
 figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10,22,34,0.55); }
+.cform label { display: grid; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform select, .cform textarea { font: 14px var(--mono); color: var(--ink); background: #050b12; border: 1px solid var(--faint); border-radius: 4px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.cform button { font: 600 14px var(--mono); color: #000; background: var(--accent); border: 0; border-radius: 4px; padding: 11px 22px; cursor: pointer; }
+.cform button:hover { background: #ffb85a; }
+.cform .fnote { font-size: 12px; color: var(--dim); margin: 0; }
+.cform .hp { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
+.lead-photo.small { max-width: 58%; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .lead-photo.small { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -144,10 +157,23 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
     
     <h1>Contact</h1>
     <p class="lead">We work with restoration organisations, research consortia and coastal authorities. Send a short note on where you work and what you need to measure, and we will reply within five working days.</p>
-    <figure class="lead-photo" style="--nat:800px"><img src="img/roorde-p-800.png" alt="A diver kneeling on the sea floor beside a coral restoration structure"></figure>
+    <figure class="lead-photo small" style="--nat:800px"><img src="img/roorde-p-800.png" alt="A diver kneeling on the sea floor beside a coral restoration structure"></figure>
     <div class="prose"><h2>How to reach us</h2>
 <ul><li><strong>Email:</strong> <a href="mailto:hello@reef.support">hello@reef.support</a></li><li><strong>Phone:</strong> <a href="tel:+31641571462">+31 6 41 57 14 62</a></li><li><strong>Registered address:</strong> Reef Support B.V., Herengracht 551, 1017 BW Amsterdam, Netherlands</li><li><strong>Working base:</strong> Delft, Netherlands</li></ul>
 <p>Reef Support B.V. is registered with the Netherlands Chamber of Commerce (KvK) under number 82884064.</p>
+<h2>Write to us</h2>
+<form class="cform" method="post" action="https://formsubmit.co/hello@reef.support">
+<input type="hidden" name="_subject" value="Message from the Reef Support website">
+<input type="hidden" name="_template" value="table">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Name<input name="name" autocomplete="name" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Organisation<input name="organisation" autocomplete="organization"></label>
+<label>About<select name="topic"><option>Monitoring for my sites</option><option>Partnering on a proposal</option><option>Coral AI</option><option>Internship or thesis</option><option>Hackathon or challenge</option><option>Press or media</option><option>Something else</option></select></label>
+<label class="wide">Message<textarea name="message" rows="6" required placeholder="Where you work, the ecosystem, what you need to measure, and your timeline"></textarea></label>
+<p class="wide fnote">Your message goes to hello@reef.support and is used only to reply to you; see our <a href="privacy.html">privacy policy</a>.</p>
+<div class="wide"><button type="submit">Send message</button></div>
+</form>
 <h2>What to include</h2>
 <p>A first message with these details lets us reply with something useful rather than more questions.</p>
 <ul><li>The sites or region you work in, with the country</li><li>The ecosystem: coral reef, mangrove, seagrass or coastal water</li><li>What you need to measure or report, and for whom</li><li>Your timeline, including any field season</li><li>The funding call and deadline, if you are writing a proposal</li></ul>

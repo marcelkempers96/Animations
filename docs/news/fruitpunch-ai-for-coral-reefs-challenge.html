@@ -122,6 +122,19 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
 figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10,22,34,0.55); }
+.cform label { display: grid; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform select, .cform textarea { font: 14px var(--mono); color: var(--ink); background: #050b12; border: 1px solid var(--faint); border-radius: 4px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.cform button { font: 600 14px var(--mono); color: #000; background: var(--accent); border: 0; border-radius: 4px; padding: 11px 22px; cursor: pointer; }
+.cform button:hover { background: #ffb85a; }
+.cform .fnote { font-size: 12px; color: var(--dim); margin: 0; }
+.cform .hp { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
+.lead-photo.small { max-width: 58%; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .lead-photo.small { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -144,7 +157,7 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
     <p class="kicker">Event · Field programmes and open innovation · 2021-09-22</p>
     <h1>AI for Coral Reefs: an open challenge with FruitPunch AI</h1>
     <p class="lead">From October to December 2021, an open FruitPunch AI challenge set data scientists to automate colour correction and segmentation of reef survey photos.</p>
-    <figure class="lead-photo" style="--nat:500px"><img src="../img/layer-3-p-500.png" alt="AI for Coral Reefs: an open challenge with FruitPunch AI"></figure>
+    <figure class="lead-photo small" style="--nat:500px"><img src="../img/layer-3-p-500.png" alt="AI for Coral Reefs: an open challenge with FruitPunch AI"></figure>
     <div class="prose"><p>In September 2021 Reef Support and FruitPunch AI, also based in the Netherlands, announced AI for Coral Reefs, an open challenge for data scientists, developers and AI students. It ran from October to December 2021. This note describes the challenge as it was set up.</p>
 <h2>The problem</h2>
 <p>Organisations that survey their reefs regularly take around 100 photos per survey. Back on land, they analyse those images to work out the health and growth of the reef and to count and identify fish, substrates and other features. The analysis takes far longer than the dive. The challenge brief put it this way: a four-hour dive can mean five days of analysis.</p>

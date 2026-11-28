@@ -122,6 +122,19 @@ figure, .gallery, .logos { margin-top: 30px; margin-bottom: 30px; }
 .band img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @media (max-width: 860px) { .band { margin-left: -20px; margin-right: -20px; border-radius: 0; } }
 figure.video video { width: 100%; display: block; border: 1px solid var(--rule); border-radius: 4px; background: #000; }
+
+.cform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 22px 0 10px; padding: 22px; border: 1px solid var(--rule); border-radius: 6px; background: rgba(10,22,34,0.55); }
+.cform label { display: grid; gap: 6px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--dim); }
+.cform .wide { grid-column: 1 / -1; }
+.cform input, .cform select, .cform textarea { font: 14px var(--mono); color: var(--ink); background: #050b12; border: 1px solid var(--faint); border-radius: 4px; padding: 10px 12px; text-transform: none; letter-spacing: 0; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--focus); outline-offset: 0; border-color: transparent; }
+.cform button { font: 600 14px var(--mono); color: #000; background: var(--accent); border: 0; border-radius: 4px; padding: 11px 22px; cursor: pointer; }
+.cform button:hover { background: #ffb85a; }
+.cform .fnote { font-size: 12px; color: var(--dim); margin: 0; }
+.cform .hp { position: absolute; left: -9999px; }
+@media (max-width: 560px) { .cform { grid-template-columns: 1fr; } }
+.lead-photo.small { max-width: 58%; margin-left: auto; margin-right: auto; }
+@media (max-width: 560px) { .lead-photo.small { max-width: 100%; } }
 </style>
 </head>
 <body>
@@ -144,10 +157,10 @@ figure.video video { width: 100%; display: block; border: 1px solid var(--rule);
     <p class="kicker">Event · Field programmes and open innovation · 2021-06-07</p>
     <h1>Coral reef lessons for young pupils at the Lycée Français Vincent van Gogh</h1>
     <p class="lead">On 1 June 2021 two of our team gave coral reef lessons to over 250 pupils aged 3 to 9 at the French school in The Hague.</p>
-    <figure class="lead-photo" style="--nat:316px"><img src="../img/picture-4.png" alt="Coral reef lessons for young pupils at the Lycée Français Vincent van Gogh"></figure>
+    <figure class="lead-photo small" style="--nat:316px"><img src="../img/picture-4.png" alt="Coral reef lessons for young pupils at the Lycée Français Vincent van Gogh"></figure>
     <div class="prose"><p>On 1 June 2021 Reef Support was invited by the Lycée Français Vincent van Gogh, the French school in The Hague, to talk to its primary pupils about coral reefs. Over one day we spoke to more than 250 children in 11 classes, aged between 3 and 9.</p>
 <p>The lessons were given by Yohan Runhaar, co-founder and then CTO, and Maëlle Picout, then our marketing director. Neither had presented to such a young audience before.</p>
-<figure class="wide" style="--nat:552px"><img src="../img/picture-1.jpg" alt="" loading="lazy"></figure>
+<figure class="half" style="--nat:552px"><img src="../img/picture-1.jpg" alt="" loading="lazy"></figure>
 <h2>What we covered</h2>
 <p>The aim was to explain the current health of coral reefs and why it matters for the planet. The sessions covered:</p>
 <ul><li>why coral reefs are important</li><li>what coral bleaching is and how it happens</li><li>the pressures reefs face, including destructive fishing methods, tourism and global warming</li><li>what can be done to slow their decline and help corals reproduce</li></ul>
