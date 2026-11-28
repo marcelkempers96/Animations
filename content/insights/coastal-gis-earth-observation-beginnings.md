@@ -35,7 +35,7 @@ The problem we saw was a practical one. Ocean and weather data from satellites w
 
 ## What it showed
 
-On our previous website the tool appeared as Open Ocean Data, also called MariMap. Data from historical and ongoing satellite programmes could be shown as graphs at point locations or as spatial maps. Users could download the data or share it as a widget on other websites. Several datasets could be combined or compared at once.
+Data from historical and ongoing satellite programmes could be shown as graphs at point locations or as spatial maps. Users could download the data or share it as a widget on other websites. Several datasets could be combined or compared at once.
 
 The data included water quality parameters such as chlorophyll-a, total suspended matter and turbidity, as well as sea surface temperature. Chlorophyll-a is used as an estimate of phytoplankton biomass. Sea temperature mattered for reefs because heat exposure causes coral bleaching. Membership was free, and users were invited to contribute ideas, feedback or their own datasets.
 
