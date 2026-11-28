@@ -75,6 +75,8 @@ body { background: var(--sea); color: var(--ink); font-family: var(--mono); over
 .menu-open .menu nav { transform: none; }
 .menu img { height: 24px; width: auto; filter: brightness(1.45); margin-bottom: 18px; }
 .menu h4 { font-size: 10px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin: 0 0 8px; }
+.menu h4 a { color: inherit; text-decoration: none; } .menu h4 a:hover { color: var(--ink); }
+.about .work a, .about .calls a { color: inherit; text-decoration: none; } .about .work a:hover, .about .calls a:hover { text-decoration: underline; }
 .menu ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
 .menu a { display: block; color: var(--ink); text-decoration: none; font-size: 13px; padding: 6px 0; opacity: 0.88; }
 .menu a:hover, .menu a:focus-visible { opacity: 1; color: #fff; outline: none; }
@@ -184,7 +186,7 @@ input[type="range"]:active::-webkit-slider-thumb { border-width: 8px; }
     <div class="card-box">
       <button class="card-x" id="cardClose" type="button" aria-label="Close">&times;</button>
       <img id="cardLogo" alt="Reef Support">
-      <p>We are Reef Support: marine scientists, engineers and coders on a mission to connect our digital world with our oceans. We build software that helps people see, map and protect coral reefs, with 3D models, AI and data from space.</p>
+      <p><b>Evidence for healthy coasts.</b> Reef Support is a Dutch marine technology company that connects our digital world with our oceans. We build AI models and monitoring methods for coral reefs, mangroves and coastal waters, and run them with the organisations that work on the water.</p>
       <button class="tool" id="cardExplore" type="button">Explore website &rarr;</button>
     </div>
   </div>
@@ -192,24 +194,35 @@ input[type="range"]:active::-webkit-slider-thumb { border-width: 8px; }
     <div class="shade" id="menuShade"></div>
     <nav id="menuNav" aria-label="Reef Support">
       <img id="menuLogo" alt="Reef Support">
-      <h4>Projects</h4>
+      <h4><a href="work.html">Work</a></h4>
       <ul>
-        <li><a href="#" data-soon>3D photogrammetry</a></li>
-        <li><a href="#" data-soon>AI benthic detection</a></li>
-        <li><a href="#" data-soon>Remote sensing &amp; Earth observation</a></li>
-        <li><a href="#" data-soon>Hackathons</a></li>
-        <li><a href="#" data-soon>Student projects</a></li>
-        <li><a href="#" data-soon>All projects</a></li>
-      </ul>
-      <hr>
-      <h4>Get involved</h4>
-      <ul>
-        <li><a href="#" data-about>Open calls<small>Students, hackathon partners, dive teams</small></a></li>
+        <li><a href="work/coral-reefs.html">Coral reef intelligence</a></li>
+        <li><a href="work/mangroves-blue-carbon.html">Mangroves and blue carbon</a></li>
+        <li><a href="work/coastal-water.html">Coastal water and earth observation</a></li>
+        <li><a href="work/field-programmes.html">Field programmes and open innovation</a></li>
       </ul>
       <hr>
       <ul>
-        <li><a href="#" data-about>About us</a></li>
-        <li><a href="#" data-about>Contact</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="insights.html">Insights<small>Field notes and news</small></a></li>
+      </ul>
+      <hr>
+      <h4><a href="research.html">Research</a></h4>
+      <ul>
+        <li><a href="research/open-source.html">Open source<small>Coral AI on Hugging Face</small></a></li>
+        <li><a href="research/publications.html">Publications</a></li>
+        <li><a href="research/hackathons.html">Hackathons</a></li>
+        <li><a href="research/methods.html">Methods</a></li>
+      </ul>
+      <hr>
+      <h4><a href="about.html">About</a></h4>
+      <ul>
+        <li><a href="about/partners.html">Partners</a></li>
+        <li><a href="about/media.html">Awards and media</a></li>
+        <li><a href="about/opportunities.html">Opportunities<small>Internships, thesis topics, proposals</small></a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="search.html">Search</a></li>
       </ul>
       <p class="mail">hello@reef.support</p>
     </nav>
@@ -262,36 +275,35 @@ input[type="range"]:active::-webkit-slider-thumb { border-width: 8px; }
     <div class="code" id="code"></div>
     <div class="about" id="about" hidden>
       <div class="about-head"><img class="about-logo" id="aboutLogo" alt="Reef Support"></div>
-      <p class="lede">Reef Support connects our digital world with our oceans: software that helps people see, map and protect coral reefs. This page is one of them: every animal here is drawn live from code.</p>
+      <p class="lede">Reef Support connects our digital world with our oceans. We build AI models and monitoring methods for coral reefs, mangroves and coastal waters, and run them with the organisations that work on the water. Every animal on this page is drawn live from code.</p>
 
-      <h3>What we do</h3>
+      <h3>Four areas of work</h3>
       <ul class="work">
-        <li><b>3D photogrammetry</b><span>Reefs rebuilt in 3D from diver photos, to measure change over time.</span></li>
-        <li><b>Benthic detection</b><span>AI that recognises corals, algae and substrate in underwater imagery.</span></li>
-        <li><b>Remote sensing</b><span>Earth observation from satellites to map reefs and spot stress at scale.</span></li>
-        <li><b>Hackathons</b><span>Short, open sprints where coders and marine scientists build together.</span></li>
-        <li><b>Student projects</b><span>Theses and internships on real reef data, with our team as mentors.</span></li>
+        <li><b><a href="work/coral-reefs.html">Coral reef intelligence</a></b><span>Open AI models and 3D photogrammetry for reef surveys and restoration.</span></li>
+        <li><b><a href="work/mangroves-blue-carbon.html">Mangroves and blue carbon</a></b><span>Survival, growth and carbon monitoring for community restoration.</span></li>
+        <li><b><a href="work/coastal-water.html">Coastal water and earth observation</a></b><span>Satellite, sensor and field data combined into indicators and reports.</span></li>
+        <li><b><a href="work/field-programmes.html">Field programmes and open innovation</a></b><span>Coral Lab, open AI challenges and student research with partners.</span></li>
       </ul>
 
-      <h3>Open calls</h3>
+      <h3>Work with us</h3>
       <ul class="calls">
-        <li><b>Student thesis</b><span>Train a model to tell live from bleached coral in our survey images.</span></li>
-        <li><b>Hackathon partners</b><span>Host or sponsor a weekend sprint on reef mapping from space.</span></li>
-        <li><b>Dive teams</b><span>Collect photos on your local reef for our 3D models; we share the results.</span></li>
+        <li><b><a href="about/opportunities.html">Internships and thesis topics</a></b><span>Coral image segmentation, 3D photogrammetry, mangrove monitoring and satellite water quality.</span></li>
+        <li><b><a href="about/opportunities.html">Partnering on proposals</a></b><span>Bring us in as the data and AI partner for monitoring design, data integration and reporting.</span></li>
+        <li><b><a href="research/open-source.html">Coral AI</a></b><span>Our open segmentation model for reef survey photos, on Hugging Face under an MIT licence.</span></li>
       </ul>
 
       <h3>Contact us</h3>
-      <p class="small">Want models like these for your own project, to learn from our data, or to work with us? Write to us.</p>
+      <p class="small">Tell us where you work and what you need to measure; we reply within five working days.</p>
       <form class="contact" id="contact">
         <label for="c-name">Name<input id="c-name" name="name" autocomplete="name" required></label>
         <label for="c-email">Your email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
         <label for="c-topic">About<select id="c-topic" name="topic">
-          <option>Working together</option><option>A model or animation</option><option>Student project</option><option>Hackathon</option><option>Data and research</option><option>Something else</option>
+          <option>Monitoring for my sites</option><option>Partnering on a proposal</option><option>Coral AI</option><option>Internship or thesis</option><option>Press or media</option><option>Something else</option>
         </select></label>
         <label for="c-msg" class="wide">Message<textarea id="c-msg" name="message" rows="4" required></textarea></label>
         <div class="wide row"><button class="tool" type="submit">Write email</button><span class="small" id="c-note"></span></div>
       </form>
-      <p class="small">Or write to <b class="addr">hello@reef.support</b> <button class="tool" type="button" id="c-copy">Copy address</button> &middot; <a href="https://reef.support" target="_blank" rel="noopener">reef.support</a></p>
+      <p class="small">Or write to <b class="addr">hello@reef.support</b> <button class="tool" type="button" id="c-copy">Copy address</button> &middot; <a href="contact.html">Contact page</a> &middot; +31 6 41 57 14 62</p>
     </div>
     <div class="tune" id="tune" hidden>
       <div class="tune-grid" id="tuneGrid"></div>
@@ -397,7 +409,7 @@ function setCamera(dt) {
   if (k > 0) { const G = animals[0]; TX = G.cx + (D.cx - G.cx) * k; TY = G.cy + (D.cy - G.cy) * k; TZ = G.cz + (D.cz - G.cz) * k; } else { TX = A.cx; TY = A.cy; TZ = A.cz; }
   const yaw = (VIEW.fixed !== undefined ? VIEW.fixed : -cam.head + (VIEW.yaw || 0) + (-Math.PI / 2 + 0.35) * k) + cam.dyaw + (REDUCED ? 0 : 0.12 * Math.sin(TIME * 0.07));
   const pitch = clamp(VIEW.pitch - 0.25 * k + cam.dpitch, -1.53, 1.53);   // up to almost straight down
-  const far = DESK() ? 1.3 : 1;                                  // desktops have room: stand further back
+  const far = DESK() ? (VIEW.far || 1.3) : 1;                                // desktops have room: stand further back
   const dist = (VIEW.dist || cam.dist) * (1 - 0.35 * k) * far;
   CX = TX + dist * Math.cos(pitch) * Math.sin(yaw);
   CY = TY + dist * Math.sin(pitch);
@@ -1261,33 +1273,42 @@ function swimClown(o, dt) {
 // picks what to do next: potter about the anemone, hover and fan its fins,
 // dart across, nestle down among the arms, or turn and go back the other way.
 // It steers towards that, turns gradually, and faces where it is going.
-const CLOWN_MODES = [['wander', 4], ['loop', 2.5], ['hover', 0.8], ['dart', 1.6], ['nestle', 1.2], ['rub', 0.9], ['turn', 1.4], ['peek', 1]];
+const CLOWN_MODES = [['wander', 4], ['loop', 2.5], ['hover', 0.4], ['dart', 1.2], ['nestle', 0.8], ['rub', 0.5], ['turn', 1.2], ['peek', 1]];
 function pickMode(R) { let t = 0; for (const [, w] of CLOWN_MODES) t += w; let u = R() * t; for (const [m, w] of CLOWN_MODES) if ((u -= w) <= 0) return m; return 'wander'; }
 function steerFree(o, dt, tx, ty, tz, speed) {
   const H = o.home;
   const deep = o.mode === 'nestle' || o.mode === 'rub', y0 = deep && H.yIn !== undefined ? H.yIn : H.y0, z0 = deep && H.zIn !== undefined ? H.zIn : H.z - H.rz;
   tx = clamp(tx, H.x - H.rx, H.x + H.rx); ty = clamp(ty, y0, H.y1); tz = clamp(tz, z0, H.z + H.rz);
-  const dx = tx - o.cx, dy = ty - o.cy, dz = tz - o.cz, d = Math.hypot(dx, dy, dz) || 1e-3;
+  const dx = tx - o.cx, dy = ty - o.cy, dz = tz - o.cz, dh = Math.hypot(dx, dz), d = Math.hypot(dx, dy, dz) || 1e-3;
+  // A fish swims where its nose points. It turns its heading towards the mark at a
+  // limited rate that eases in and out (so a change of mind becomes a smooth curve,
+  // never a flip), slows while it turns, and brakes as it arrives.
+  if (o.yaw === undefined) { o.yaw = Math.atan2(o.hz || 0, o.hx || 1); o.yawRate = 0; o.pitch = 0; o.spd = 0; }
+  let diff = Math.atan2(dz, dx) - o.yaw; diff = ((diff + Math.PI) % TAU + TAU) % TAU - Math.PI;
+  if (dh < 0.05) diff = 0;
+  const maxRate = o.mode === 'dart' ? 2.0 : o.mode === 'hover' ? 0.5 : 1.15;
+  o.yawRate += (clamp(diff * 1.6, -maxRate, maxRate) - o.yawRate) * Math.min(1, dt * 2.2);
+  o.yaw += o.yawRate * dt;
+  const pitchWant = clamp(Math.atan2(dy, Math.max(dh, 0.2)) * 0.8, -0.45, 0.35);
+  o.pitch += (pitchWant - o.pitch) * Math.min(1, dt * 1.5);
   // clownfish row with their pectorals: speed comes in little pulses, one per stroke
-  const pulse = 0.75 + 0.35 * Math.max(0, Math.sin(o.phase * 0.5));
-  const want = Math.min(speed * pulse, d * 1.6), k = Math.min(1, dt * 2.2);
-  o.vx += (dx / d * want - o.vx) * k; o.vy += (dy / d * want * 0.6 - o.vy) * k; o.vz += (dz / d * want - o.vz) * k;
+  const pulse = 0.8 + 0.3 * Math.max(0, Math.sin(o.phase * 0.5)), facing = 0.3 + 0.7 * Math.max(0, Math.cos(diff));
+  const want = Math.min(speed * pulse * facing, d * 1.3 + 0.03);
+  o.spd += (want - o.spd) * Math.min(1, dt * 1.6);
+  const cp = Math.cos(o.pitch);
+  o.hx = Math.cos(o.yaw) * cp; o.hy = Math.sin(o.pitch); o.hz = Math.sin(o.yaw) * cp;
+  o.vx = o.hx * o.spd; o.vy = o.hy * o.spd * 0.7; o.vz = o.hz * o.spd;
   o.cx += o.vx * dt; o.cy += o.vy * dt + 0.012 * Math.sin(TIME * 1.7 + o.seed) * dt; o.cz += o.vz * dt;
-  o.cx = clamp(o.cx, H.x - H.rx - 0.2, H.x + H.rx + 0.2); o.cy = clamp(o.cy, Math.min(y0, H.y0), H.y1); o.cz = clamp(o.cz, Math.min(z0, H.z - H.rz) - 0.2, H.z + H.rz + 0.2);
-  o.speed = Math.hypot(o.vx, o.vy, o.vz);
-  // face the way it swims; keep the last heading while hovering, turning slowly
-  if (o.speed > 0.04) {
-    let fx = o.vx, fy = clamp(o.vy * 1.6, -0.8 * o.speed, 0.6 * o.speed), fz = o.vz; const l = Math.hypot(fx, fy, fz); fx /= l; fy /= l; fz /= l;   // nose down to dive in, up to rise
-    const t = Math.min(1, dt * (o.mode === 'dart' ? 6 : 3));
-    o.hx += (fx - o.hx) * t; o.hy += (fy - o.hy) * t; o.hz += (fz - o.hz) * t;
-  }
-  let fx = o.hx, fy = o.hy, fz = o.hz; const fl = Math.hypot(fx, fy, fz) || 1; fx /= fl; fy /= fl; fz /= fl;
+  // the home box is soft: past its edge the fish is eased back, not stopped dead
+  const bx = clamp(o.cx, H.x - H.rx - 0.2, H.x + H.rx + 0.2), by = clamp(o.cy, Math.min(y0, H.y0), H.y1), bz = clamp(o.cz, Math.min(z0, H.z - H.rz) - 0.2, H.z + H.rz + 0.2);
+  const ease = Math.min(1, dt * 3); o.cx += (bx - o.cx) * ease; o.cy += (by - o.cy) * ease; o.cz += (bz - o.cz) * ease;
+  o.speed = o.spd;
+  let fx = o.hx, fy = o.hy, fz = o.hz;
   let ux = -fx * fy, uy = 1 - fy * fy, uz = -fz * fy; const ul = Math.hypot(ux, uy, uz) || 1; ux /= ul; uy /= ul; uz /= ul;
   let sx = fy * uz - fz * uy, sy = fz * ux - fx * uz, sz = fx * uy - fy * ux;
   // bank into turns, and roll from side to side while rubbing against the arms
-  const yaw = Math.atan2(fz, fx); let dy_ = yaw - (o.lastYaw === undefined ? yaw : o.lastYaw); dy_ = ((dy_ + Math.PI) % TAU + TAU) % TAU - Math.PI; o.lastYaw = yaw;
-  const rollWant = clamp(-dy_ / Math.max(dt, 1e-3) * 0.25, -0.5, 0.5) + (o.mode === 'rub' ? 0.55 * Math.sin(TIME * 3.1 + o.seed) : 0);
-  o.rollA = (o.rollA || 0) + (rollWant - (o.rollA || 0)) * Math.min(1, dt * 4);
+  const rollWant = clamp(-o.yawRate * 0.28, -0.45, 0.45) + (o.mode === 'rub' ? 0.45 * Math.sin(TIME * 2.4 + o.seed) : 0);
+  o.rollA = (o.rollA || 0) + (rollWant - (o.rollA || 0)) * Math.min(1, dt * 2.5);
   const cr = Math.cos(o.rollA), sr = Math.sin(o.rollA);
   [ux, uy, uz, sx, sy, sz] = [ux * cr + sx * sr, uy * cr + sy * sr, uz * cr + sz * sr, sx * cr - ux * sr, sy * cr - uy * sr, sz * cr - uz * sr];
   const F = o.F, sc = o.scale || 1;
@@ -1304,7 +1325,7 @@ function swimClownFree(o, dt) {
   const H = o.home, R = o.R;
   o.burst *= Math.exp(-dt * 1.2);
   o.timer -= dt;
-  const reached = Math.hypot(o.tx - o.cx, o.ty - o.cy, o.tz - o.cz) < 0.08;
+  const reached = Math.hypot(o.tx - o.cx, o.ty - o.cy, o.tz - o.cz) < 0.16;
   if (o.mode === 'loop') { o.loopA += o.loopDir * dt * 1.1; o.tx = H.x + Math.cos(o.loopA) * H.rx; o.tz = H.z + Math.sin(o.loopA) * H.rz; o.ty = H.y0 + 0.12 + 0.08 * Math.sin(o.loopA * 2); }
   if (o.mode === 'follow' || o.mode === 'nudge') {          // the mate keeps to its partner: trailing behind, or swimming up to it
     const L = o.mate, gap = o.mode === 'nudge' ? 1.42 : 1.6;
@@ -1344,12 +1365,13 @@ function swimClownFree(o, dt) {
 // sideways bend of the body at s
 const wag = (o, s) => (0.06 + 0.05 * o.burst) * o.amp * Math.sin(o.phase - 3.2 * s) * s * s - 0.01 * Math.sin(o.phase) * (1 - s);
 // which colour a point of the skin is: the bands are white with thin dark edges
+let CM_FRONT = false;
 function clownMat(s, v) {
   const bands = [[0.22 - 0.035 * v * v, 0.05], [0.5 - 0.05 * (1 - v * v), 0.06], [0.87, 0.03]];
   for (const [c, w] of bands) {
     const d = Math.abs(s - c);
     if (d < w) return 52;
-    if (d < w + 0.014) return 53;
+    if (d < w + 0.014) { CM_FRONT = s < c; return 53; }
   }
   return 51;
 }
@@ -1370,7 +1392,7 @@ function drawClown(o) {
   const ppu = FOC / PZ * (o.scale || 1);
   const nS = clamp(Math.ceil(ppu * 1.9), 40, 520), nT = clamp(Math.ceil(TAU * 0.2 * ppu * 2.2), 24, 340);
   // body: the gradient runs from a golden face and lit back, through orange,
-  // down to a deeper orange and, in the shade underneath, lavender
+  // down to a deeper, darker orange in the shade underneath
   for (let a = 0; a <= nS; a++) {
     const s = a / nS, h = clownH(s), w = clownW(s), dh = (clownH(s + 0.01) - h) / 0.01, zw = wag(o, s);
     for (let b = 0; b < nT; b++) {
@@ -1381,8 +1403,9 @@ function drawClown(o) {
       let m = clownMat(s, sn);
       if (m === 51 && sn < -0.3 && sh < 0.22) m = 58;
       screenNormal();
-      const L = m === 53 ? 0.45 : m === 58 ? 0.35 + 0.35 * (0.22 - sh) / 0.22 + 0.15 * f : 0.3 + 0.7 * sh * (0.55 + 0.45 * Math.max(0, sn)) + 0.12 * (1 - s) * (sn > -0.2 ? 1 : 0) + 0.06 * f * f;
-      plot(WX, WY, WZ, Math.min(1, L), m, m === 53 ? 124 : 0, 0, 0.04, SOLID);
+      const grain = 0.09 * (Math.sin(a * 12.9898 + b * 78.233) * 43758.5453 % 1);     // the skin is never one flat run of glyphs
+      const L = m === 53 ? 0.45 : m === 58 ? 0.35 + 0.35 * (0.22 - sh) / 0.22 + 0.15 * f + grain : 0.3 + 0.7 * sh * (0.55 + 0.45 * Math.max(0, sn)) + 0.12 * (1 - s) * (sn > -0.2 ? 1 : 0) + 0.06 * f * f + grain;
+      plot(WX, WY, WZ, Math.min(1, L), m, m === 53 ? (CM_FRONT ? 91 : 124) : 0, 0, 0.04, SOLID);
     }
   }
   SNX = SNY = 0;
@@ -1479,11 +1502,11 @@ function swimDancer(o, dt) {
     o.cx = L.cx + vx / h * hh; o.cz = L.cz + vz / h * hh;
   }
 }
-function makeAnemone(x, z, n, seed, scale) {
+function makeAnemone(x, z, n, seed, scale, lenK = 1) {
   const R = rng(seed), arms = [];
   for (let i = 0; i < n; i++) {
     const lon = (i + 0.3 * R()) / n * TAU, lat = 0.1 + 0.9 * R();
-    arms.push({ lon, lat: lat * 0.8, len: (0.75 + 0.45 * R()) * scale, ph: R() * TAU, curl: (R() - 0.5) * 0.8, bx: 0, by: 0, bz: 0, touch: 0 });
+    arms.push({ lon, lat: lat * 0.8, len: (0.75 + 0.45 * R()) * scale * lenK, ph: R() * TAU, curl: (R() - 0.5) * 0.8, bx: 0, by: 0, bz: 0, touch: 0 });
   }
   return { x, z, r: 0.6 * scale, h: 0.16 * scale, arms };
 }
@@ -3037,7 +3060,7 @@ function outline() {
 // glyph: the animals sit high on the ramp, in the dense letters.
 const LV = 24;
 const RAMP = '.:-=+*o08%$QB&@';
-const MATRAMP = { 51: '@@##&&88%%QQBB$$$', 52: 'ooo000888BBBQQQQQ', 58: '@@@@@@######&&&&&', 54: '::iiioooo000088888' };
+const MATRAMP = { 51: '@@##00&&88%%BBQQt$z$$', 52: '##@@&&88BBBBQQQQ', 58: '@@@@####&&&&0088', 54: '::iiioooo000088888' };
 const STOPS = [null,
   [[58, 54, 48], [158, 150, 136], [232, 226, 212]],   // 1 back: bronze-grey
   [[80, 80, 80], [206, 206, 204], [250, 250, 248]],   // 2 flank mark
@@ -3089,14 +3112,14 @@ const STOPS = [null,
   [[72, 62, 10], [248, 224, 52], [255, 250, 184]],    // 48 feather star
   [[44, 32, 36], [150, 104, 112], [222, 184, 188]],   // 49 coralline algae
   [[62, 38, 12], [204, 144, 54], [252, 214, 134]],    // 50 turtle shell: amber rays
-  [[150, 40, 12], [246, 100, 20], [255, 172, 56]],    // 51 clownfish: deep -> orange -> golden face
-  [[104, 100, 112], [214, 212, 212], [250, 248, 240]], // 52 clownfish white
-  [[28, 20, 40], [70, 52, 96], [100, 82, 128]],      // 53 clownfish: thin dark edges
-  [[34, 38, 50], [140, 148, 170], [232, 236, 246]],   // 54 anemone: grey-white
+  [[196, 56, 14], [246, 106, 22], [255, 170, 56]],    // 51 clownfish: vivid even in shade, deep -> orange -> golden
+  [[150, 146, 140], [228, 224, 216], [252, 250, 244]], // 52 clownfish white
+  [[34, 24, 20], [82, 60, 50], [132, 104, 90]],      // 53 clownfish: thin dark edges, warm
+  [[38, 38, 36], [150, 148, 142], [236, 234, 228]],   // 54 anemone: grey-white, no blue
   [[72, 10, 52], [236, 64, 172], [255, 190, 236]],    // 55 fairy wrasse: magenta
   [[10, 60, 44], [52, 214, 156], [190, 255, 226]],    // 56 parrotfish: green
   [[60, 24, 84], [168, 104, 255], [228, 204, 255]],   // 57 purple queen anthias
-  [[46, 34, 66], [92, 70, 124], [146, 126, 182]],    // 58 clownfish shade: dusky lavender
+  [[150, 40, 10], [224, 70, 18], [242, 104, 32]],   // 58 clownfish shade: deep orange
   [[64, 56, 40], [214, 198, 164], [252, 244, 220]],   // 59 coral tips: cream
   [[44, 26, 52], [140, 92, 160], [220, 190, 236]],   // 60 acropora: purple
   [[60, 38, 36], [196, 142, 130], [246, 214, 204]],   // 61 acropora: pink-tan
@@ -3446,12 +3469,12 @@ const SCENES = {
       { const t = makeSwimmer(KINDS.turtle, { route: Array.from({ length: 8 }, (_, q) => { const a = -q / 8 * TAU; return [4.2 * Math.cos(a) + 1, FLOOR + 1.3, -2.5 + 4.2 * Math.sin(a)]; }), base: 0.34, start: 0.6 }); t.sepR = 0.7; t.clear = 0.6; animals.push(t); }
       ENV = { t0: TIME, rocks: [], tufts: [], meadow: M, corals, anems, critters: makeCritters(31, bommies, near, true), stars: [], boost: true, noSurface: true, cull: [10, 7.5], sandSpan: 8, sandStep: 0.15, shoals };
     } },
-  clown: { rate: 'tail', tag: 'amphiprion ocellaris', tap: 'tap to make it dart', size: 0.7, view: { fixed: 0, font: 1.6, half: 0.36, side: 0.6, pitch: 0.12 }, bands: DOLPHIN_BANDS,
+  clown: { rate: 'tail', tag: 'amphiprion ocellaris', tap: 'tap to make it dart', size: 1, view: { fixed: 0, font: 1.6, half: 0.34, side: 0.55, pitch: 0.12, far: 1.45 }, bands: DOLPHIN_BANDS,
     build() {
       HM = null;
       const R = rng(42), pinks = [];
       animals = [makeSwimmer(KINDS.clown, { route: CLOWN_ROUTE, base: 0.24, start: 0, seed: 1 }), makeSwimmer(KINDS.dancer, { route: CLOWN_ROUTE, base: 0.24, start: 0, seed: 2 })];
-      const home = { x: 0.1, z: -0.15, rx: 0.8, rz: 0.3, y0: FLOOR + 0.95, y1: FLOOR + 1.35, yIn: FLOOR + 0.66, zIn: -1.0 };
+      const home = { x: 0.1, z: 0.2, rx: 0.8, rz: 0.3, y0: FLOOR + 0.95, y1: FLOOR + 1.3, yIn: FLOOR + 0.7, zIn: -0.8 };   // in front of the anemone, dipping into its arms
       initFree(animals[0], home, R); initFree(animals[1], home, rng(77)); animals[1].scale = 0.85;
       animals[1].cx = animals[0].cx + 1.5; animals[1].mate = animals[0];
       animals[0].group = animals[1].group = [animals[0], animals[1]]; animals[0].sep = animals[1].sep = 1.4;
@@ -3462,11 +3485,11 @@ const SCENES = {
       animals.push(...family);
       for (let i = 0; i < 3; i++) { const c = makeColony('dendro', -1.9 + R() * 0.6, FLOOR, -1.2 + R() * 0.5, R, a => a[0]); c.m = 80; for (const t of c.tips) { t[0] *= 0.5; t[1] *= 0.5; t[2] *= 0.5; t[3] *= 0.5; } pinks.push(c); }
       ENV = { rocks: [], tufts: [], meadow: null, corals: pinks, shoals: [], stars: [], sandMat: 13, sandStep: 0.09, sandGain: 0.75, floorGlyph: 58, streaks: true, glow: 0.8, noSurface: true,
-              anems: [makeAnemone(0.1, -1.1, 22, 11, 1.7), makeAnemone(2.0, -1.5, 12, 12, 1.4), makeAnemone(-2.0, -1.6, 12, 13, 1.4), makeAnemone(0.9, -2.8, 10, 14, 1.3), makeAnemone(-1.1, -2.9, 10, 15, 1.3), makeAnemone(0.7, -6.5, 18, 16, 1.5)] };
-      ENV.anems[5].y = FLOOR + 1.9;                                // on top of a rock, out where the reef rises
+              anems: [makeAnemone(0.1, -1.1, 18, 11, 1.7, 0.72), makeAnemone(2.1, -1.6, 8, 12, 1.4, 0.75), makeAnemone(-2.1, -1.7, 8, 13, 1.4, 0.75), makeAnemone(0.7, -6.5, 18, 16, 1.5)] };
+      ENV.anems[3].y = FLOOR + 1.9;                                // on top of a rock, out where the reef rises
       ENV.rocks = [{ x: 0.7, z: -6.5, r: 1.6, f: 1.2, seed: 3 }];
       for (const A of ENV.anems) A.fishes = animals.slice(0, 2);
-      ENV.anems[5].fishes = family;
+      ENV.anems[3].fishes = family;
     } },
   turtle: { rate: 'stroke', tag: 'chelonia mydas', tap: 'tap: an extra stroke', view: { yaw: -Math.PI / 2 + 0.22, half: 0.85, side: 1.45, pitch: 0.85 }, bands: DOLPHIN_BANDS,
     build() {
@@ -3788,10 +3811,7 @@ document.addEventListener('fullscreenchange', () => { fsBtn.textContent = docume
   burger.addEventListener('pointerdown', e => e.stopPropagation());
   document.getElementById('menuShade').addEventListener('click', () => setMenu(false));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); setCard(false); } });
-  for (const a of document.querySelectorAll('#menuNav a')) a.addEventListener('click', e => {
-    e.preventDefault(); setMenu(false);
-    if (a.hasAttribute('data-about')) { panel.hidden = false; showTab('about'); }     // the pages are on their way; until then, About holds it all
-  });
+  for (const a of document.querySelectorAll('#menuNav a')) a.addEventListener('click', () => setMenu(false));   // real pages now: let the link go
   // Welcome: the address typed out in the middle, then gone
   (() => {
     const w = document.getElementById('welcome'), text = 'hello@reef.support';
