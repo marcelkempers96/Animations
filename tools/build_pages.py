@@ -248,6 +248,8 @@ def build():
                 if rel == '.' and f in KEEP_OURS:
                     continue
                 shutil.copy2(os.path.join(d, f), os.path.join(out, rel, f))
+    for out in OUTS:                                  # GitHub Pages (Jekyll) would skip _astro/ without this
+        open(os.path.join(out, '.nojekyll'), 'w').close()
     print(f'{len(arts)} insights articles; pages written to', ', '.join(os.path.relpath(o, ROOT) or '.' for o in OUTS))
 
 
